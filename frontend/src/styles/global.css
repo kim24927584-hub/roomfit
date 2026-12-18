@@ -1,0 +1,9 @@
+/* 전역 스타일 */
+body {
+  color : var(--color-bg)
+}
+
+.container {
+  width: 1400px;
+  margin: 0 auto;
+}
