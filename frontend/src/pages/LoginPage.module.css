@@ -1,9 +1,9 @@
 .form{
     width: 800px;
-    margin: 30px auto;
+    margin: var(--spacing-32) auto;
     background-color: var(--color-surface);
-    padding: 50px;
-    border-radius: 10px;
+    padding: var(--spacing-40);
+    border-radius: var(--border-radius-base);
 }
 .title{
     text-align: center;
@@ -20,10 +20,6 @@
 .input_box{
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--spacing-8);
     
-}
-
-.actions{
-    margin-top: 10px;
 }
