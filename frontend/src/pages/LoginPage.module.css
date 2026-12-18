@@ -1,0 +1,37 @@
+.form{
+    width: 800px;
+    margin: 30px auto;
+    background-color: antiquewhite;
+    padding: 50px;
+    border-radius: 10px;
+}
+.title{
+    text-align: center;
+    margin-bottom : 30px;
+}
+.input{
+    display: block;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid silver;
+    width: 100%;
+}
+.input_box{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
+}
+.login_button{
+    width: 100%;
+    border-radius: 5px;
+    border: none;
+    background-color: brown;
+    padding: 10px;
+    color: white;
+    
+}
+
+.actions{
+    margin-top: 10px;
+}
