@@ -10,11 +10,12 @@ function LoginPage() {
           <input type="password" className={styles.input} placeholder='비밀번호'/>
           <button className='btnPrimarySmall'>로그인</button>
 
+          <div className={styles.actions}>
+            <p className={styles.action}>회원가입 · 아이디 찾기 · 비밀번호 재설정</p>
+          </div>
         </div>
         
-        <div className={styles.actions}>
-          <p className={styles.action}>회원가입 · 아이디 찾기 · 비밀번호 재설정</p>
-        </div>
+        
         
     </div>
   )
