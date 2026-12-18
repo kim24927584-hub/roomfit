@@ -1,16 +1,16 @@
 .form{
     width: 800px;
-    margin: 30px auto;
+    margin: var(--spacing-32) auto;
     background-color: var(--color-surface);
-    padding: 50px;
-    border-radius: 10px;
+    padding: var(--spacing-40);
+    border-radius: var(--border-radius-base);
 }
 .title{
     text-align: center;
     margin-bottom : 30px;
-    font-size: 30px;
+    font-size: var(--font-size-32);
 }
-.input{
+.form input{
     display: block;
     padding: var(--spacing-12);
     border-radius: var(--border-radius-base);
@@ -20,10 +20,6 @@
 .input_box{
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--spacing-8);
     
-}
-
-.actions{
-    margin-top: 10px;
 }
