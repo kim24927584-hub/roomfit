@@ -1,4 +1,3 @@
-import React from 'react'
 import styles from "./FindIdPage.module.css"
 function FindIdPage() {
   return (
