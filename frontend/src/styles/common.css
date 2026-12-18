@@ -1,8 +1,40 @@
 /* 버튼, 입력창, 카드, 알림, 배지, 표 같은 공통 부품 */
 
-/* 콘텐츠가 중간에 오도록 */
-.container{
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 20px;
+.btnPrimary {
+  background: var(--color-text-primary);
+  color: var(--color-surface);
+  padding: 20px 12px;
+  border-radius: var(--border-radius-xs);
 }
+
+.btnPrimarySmall {
+  background: var(--color-text-primary);
+  color: var(--color-surface);
+  padding: 13px 7px;
+  border-radius: var(--border-radius-xs);
+}
+
+.btnPrimary:hover,
+.btnPrimarySmall:hover {
+  background: var(--color-text-hover);
+}
+
+.btnSecondary {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  padding: 10px 7px;
+}
+
+.btnPager {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  padding: 7px 7px;
+}
+
+.card {
+  background: var(--color-surface);
+  border-radius: 0 0 var(--border-radius-base) var(--border-radius-base);
+}
+
