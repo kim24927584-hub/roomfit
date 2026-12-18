@@ -20,7 +20,7 @@ class RoomfitApplicationTests {
 		// 정상동작시 false
 		assertFalse(
 				memberRepository
-						.findByLoginId("roomfit-test")
+						.findByLoginId("roomfi	t-test")
 						.isPresent()
 		);
 	}

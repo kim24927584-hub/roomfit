@@ -9,12 +9,17 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.List;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 @Entity
 @Table(name = "members")
@@ -23,7 +28,7 @@ import lombok.Setter;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
 @Builder
-public class Member {
+public class Member implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -38,7 +43,7 @@ public class Member {
     @Column(nullable = false, length = 50)
     private String name;
 
-    @Column(nullable = false, unique = true, length = 50)
+    @Column(nullable = false, length = 50)
     private String nickname;
 
     @Column(nullable = false, unique = true, length = 100)
@@ -65,6 +70,37 @@ public class Member {
     private LocalDateTime createdAt = LocalDateTime.now();
 
     private LocalDateTime updatedAt;
-
     private LocalDateTime withdrawnAt;
+
+    //회원이 어떤 권한을 가지고 있는지  권한(Role) 부여
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
+    }
+
+    //이름은  getUsername() 이지만 - 이메일, 사번 고유한 로그인 Id를 반환
+    @Override
+    public String getUsername() {
+        return loginId;
+    }
+
+    @Override
+    public boolean isAccountNonExpired() { //계정이 만료되었는가?
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() { //계정이 잠겼는가?
+        return status != MemberStatus.SUSPENDED;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {//비빌번호가 만료(장기미변경)
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() { //계정이 활성화 상태인가 ?(휴먼 탈퇴여부)
+        return status == MemberStatus.ACTIVE;
+    }
 }
