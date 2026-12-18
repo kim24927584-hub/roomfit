@@ -13,6 +13,27 @@ spring:
 app:
   upload-dir: ${user.home}/roomfit-uploads/
 
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    doc-expansion: none
+    filter: true
+    display-request-duration: true
+
+    csrf:
+      enabled: true
+      cookie-name: XSRF-TOKEN
+      header-name: X-XSRF-TOKEN
+
+  paths-to-match: /api/**
+
 ---
 spring:
   config:
