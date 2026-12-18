@@ -1,6 +1,6 @@
 /* 전역 스타일 */
 body {
-  color : var(--color-bg)
+  background: var(--color-bg)
 }
 
 .container {
