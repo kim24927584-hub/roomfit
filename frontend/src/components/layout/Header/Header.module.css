@@ -1,0 +1,42 @@
+.header {
+  height: 70px;
+  width: 100%;
+  background: var(--color-surface);
+  padding: 16px 0;
+}
+
+.headerInner {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.headerInner > * {
+  min-width: 0;
+}
+
+.logo a {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.logo img {
+  width: 23px;
+  height: 23px;
+}
+
+.logo h1 {
+  font-size: var(--font-size-28);
+  font-weight: var( --font-weight-bold);
+}
+
+/* nav.gnb */
+.gnb ul {
+  display: flex;
+  align-items: center;
+}
+
+.userMenu ul {
+  display: flex;
+}
