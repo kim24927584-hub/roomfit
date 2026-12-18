@@ -12,7 +12,6 @@ public class WebConfig implements WebMvcConfigurer {
     @Value("${app.upload-dir}")
     private String uploadDir;
 
-
     // 정적 파일 처리 (예: /images, /css 등) (수정예정)
     public void addResourceHandlrs(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("") // 정적 파일 경로 (수정예정)

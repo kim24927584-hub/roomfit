@@ -13,7 +13,6 @@ public enum InteriorStyle {
 
     private final String label;
 
-
     InteriorStyle(String label) {
         this.label = label;
     }
