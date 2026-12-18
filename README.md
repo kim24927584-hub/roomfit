@@ -162,7 +162,7 @@ PR = "내 브랜치를 dev에 합쳐도 될까요?" 하고 요청하는 것.
 - **화면 팀**: 페이지 파일 단위로 나눈다. (`LoginPage.jsx`는 A, `ShopListPage.jsx`는 B)
 - **API 팀**: 컨트롤러·서비스 단위로 나눈다. (회원·인증은 C, 쇼핑·관리자는 D)
 - **같이 쓰는 파일**은 고치기 전에 채팅으로 알리고, 고친 뒤 바로 PR을 올린다.
-  - `App.jsx`(라우트), `Layout.jsx`, `api.js`
+  - `App.jsx`(라우트), `Layout.jsx`, `api.js`, `styles/` 폴더(`variables.css`, `reset.css`, `common.css`)
   - `SecurityConfig.java`, `application.yaml`, `build.gradle`, `package.json`
   - 엔티티(`domain/`) 파일
 
@@ -175,7 +175,117 @@ PR = "내 브랜치를 dev에 합쳐도 될까요?" 하고 요청하는 것.
 - API가 아직 없으면 화면 팀은 명세서의 응답 예시를 가짜 데이터로 넣어두고 먼저 화면을 만든다.
 - 필드 이름은 `camelCase`로 통일한다. (`userName` ⭕, `user_name` ❌)
 
-## 9. 로컬 환경 통일 (추가)
+## 9. CSS 규칙
+
+부트스트랩 같은 CSS 라이브러리는 쓰지 않고, **공부를 위해 CSS를 직접 작성한다.**
+
+> roomfit1 화면 코드를 참고할 때 주의: roomfit1은 부트스트랩을 썼기 때문에 `btn btn-primary`, `form-control`, `mb-3` 같은 클래스는 우리 프로젝트에서 **아무 효과가 없다.** 클래스 이름은 우리 CSS에 맞게 새로 정한다.
+
+### 파일 구조
+
+```
+src/
+├─ styles/
+│  ├─ variables.css   ← 색, 글자 크기, 간격 (팀 공통 디자인 값)
+│  ├─ reset.css       ← 브라우저 기본 여백 제거 등
+│  └─ common.css      ← 여러 화면에서 같이 쓰는 부품 (버튼, 입력창, 카드, 알림, 배지, 표)
+├─ components/
+│  ├─ Layout.jsx
+│  └─ Layout.module.css     ← 컴포넌트 전용 스타일
+└─ pages/
+   ├─ LoginPage.jsx
+   └─ LoginPage.module.css  ← 그 화면 전용 스타일
+```
+
+- `styles/` 세 파일은 `main.jsx`에서 **한 번만** import 한다. 그러면 모든 화면에 적용된다.
+- **화면(페이지)이나 컴포넌트마다 `.module.css` 파일을 하나씩 만든다.** 파일 이름은 JSX 파일 이름과 맞춘다.
+- 두 군데 이상에서 똑같이 쓰는 모양이 생기면 `common.css`로 옮긴다. (옮기기 전에 채팅으로 알리기)
+
+### CSS Modules 사용법
+
+이름이 `.module.css`로 끝나는 파일은 **그 파일을 import 한 컴포넌트에서만** 적용된다. 다른 팀원이 같은 클래스 이름(`.title`)을 써도 서로 겹치지 않는다.
+
+```css
+/* LoginPage.module.css */
+.wrapper {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+
+.title {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-md);
+}
+```
+
+```jsx
+// LoginPage.jsx
+import styles from './LoginPage.module.css'
+
+export default function LoginPage() {
+  return (
+    <div className={styles.wrapper}>
+      <h1 className={styles.title}>로그인</h1>
+      {/* common.css 의 공통 클래스는 문자열 그대로 쓴다 */}
+      <button className="btn btn-primary">로그인</button>
+    </div>
+  )
+}
+```
+
+| 어디 클래스? | 쓰는 법 |
+| --- | --- |
+| 내 `.module.css` | `className={styles.title}` |
+| `common.css` (공통) | `className="btn"` |
+| 둘 다 | ``className={`btn ${styles.loginButton}`}`` |
+
+### 공통 값은 변수로
+
+```css
+/* styles/variables.css */
+:root {
+  --color-primary: #3b6ef5;
+  --color-text: #222;
+  --color-muted: #888;
+  --color-border: #ddd;
+  --color-danger: #e5484d;
+
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-xl: 1.5rem;
+
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+
+  --radius: 8px;
+}
+```
+
+- 색, 글자 크기, 간격은 **변수로만** 쓴다. `color: #3b6ef5` ❌ → `color: var(--color-primary)` ⭕
+- 새 변수가 필요하면 `variables.css`에 추가하고 채팅으로 알린다.
+- 위 값은 예시이고, 실제 값은 화면 팀이 정한다.
+
+### 작업 순서
+
+1. 화면 팀 한 명이 `variables.css`, `reset.css`, `common.css`(버튼·입력창·카드·알림)를 먼저 만들어 **PR로 합친다.**
+2. 나머지는 그 다음에 각자 페이지 + `.module.css` 작업을 시작한다.
+3. `styles/` 폴더 파일은 **같이 쓰는 파일**이므로 고치기 전에 채팅으로 알린다.
+
+### 금지
+
+- ❌ 인라인 스타일 `style={{ color: 'red' }}`
+- ❌ `!important`
+- ❌ 부트스트랩 따라 하는 유틸리티 클래스 (`mb-3`, `d-flex` 등) 만들기 → 페이지 CSS에 `margin`, `display: flex`, `gap`을 직접 쓰면서 익힌다.
+- ❌ 다른 사람 `.module.css` 파일 수정
+
+### 이름 규칙
+
+- `.module.css` 안의 클래스: `camelCase` (`.postCard`, `.loginButton`) → `styles.postCard`로 쓰기 편하다.
+- `common.css` 클래스: `kebab-case` (`.btn-primary`, `.form-input`)
+
+## 10. 로컬 환경 통일 (추가)
 
 설정이 사람마다 다르면 `application.yaml`이 계속 바뀌어서 충돌이 난다.
 
@@ -183,7 +293,7 @@ PR = "내 브랜치를 dev에 합쳐도 될까요?" 하고 요청하는 것.
 - Java 17, Node 버전도 맞춘다. (`java -version`, `node -v`로 확인)
 - 내 컴퓨터에서만 필요한 설정(경로, 비밀번호 등)은 커밋하지 않는다.
 
-## 10. 절대 하지 않을 것 (추가)
+## 11. 절대 하지 않을 것 (추가)
 
 - ❌ `git push --force` (팀원 작업이 지워질 수 있다)
 - ❌ `main`, `dev`에서 직접 작업 (push는 GitHub에서 막혀 있음)
@@ -191,7 +301,7 @@ PR = "내 브랜치를 dev에 합쳐도 될까요?" 하고 요청하는 것.
 - ❌ 충돌이 났을 때 상대방 코드를 확인 없이 지우기 → 해당 팀원과 같이 해결
 - ❌ 실행 안 되는 상태로 PR 올리기
 
-## 11. 충돌(conflict)이 났을 때
+## 12. 충돌(conflict)이 났을 때
 
 ```
 <<<<<<< HEAD
@@ -205,7 +315,7 @@ PR = "내 브랜치를 dev에 합쳐도 될까요?" 하고 요청하는 것.
 2. 둘이 같이 보면서 남길 코드를 정하고 `<<<<<<<`, `=======`, `>>>>>>>` 줄을 지운다.
 3. 실행해서 잘 되는지 확인한 뒤 `add` → `commit` 한다.
 
-## 12. 소통
+## 13. 소통
 
 - 하루 한 번 채팅에 공유: **어제 한 것 / 오늘 할 것 / 막힌 것**
 - 30분 넘게 막히면 혼자 붙잡지 말고 질문한다.
