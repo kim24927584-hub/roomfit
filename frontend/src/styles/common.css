@@ -1,1 +1,8 @@
 /* 버튼, 입력창, 카드, 알림, 배지, 표 같은 공통 부품 */
+
+/* 콘텐츠가 중간에 오도록 */
+.container{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
