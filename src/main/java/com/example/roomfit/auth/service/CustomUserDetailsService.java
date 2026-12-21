@@ -1,4 +1,4 @@
-package com.example.roomfit.member.auth.service;
+package com.example.roomfit.auth.service;
 
 import com.example.roomfit.member.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
