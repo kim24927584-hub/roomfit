@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "./Card.module.css";
 
 function Card({ image, category, title, author, likes }) {
@@ -8,10 +9,10 @@ function Card({ image, category, title, author, likes }) {
       </div>
       <div className={styles.cardBottom}>
         <span className={styles.category}>{category}</span>
-        <h3 className={styles.title}>{title}</h3>
+        <Link to="/interior/:id"><h3 className={styles.title}>{title}</h3></Link>
         <div className={styles.authorLikes}>
           <span>{author}</span>
-          <span>♡ {likes}</span>
+          <button>♡ {likes}</button>
         </div>
       </div>
     </article>
