@@ -1,3 +1,4 @@
+import Footer from "./layout/Footer/Footer";
 import Header from "./layout/Header/Header";
 
 function Layout({ children }) {
@@ -5,7 +6,7 @@ function Layout({ children }) {
     <div>
       <Header />
       <main className="container">{children}</main>
-      <footer/>
+      <Footer/>
     </div>
   );
 }
