@@ -59,6 +59,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/admin/**")
                         .hasRole("ADMIN")
 
+                        // 대부분 비로그인도 가능하게 설정
+                        .requestMatchers("/api/health").permitAll()
                         // 나머지 요청은 로그인 필요
                         .anyRequest().authenticated()
                 )
