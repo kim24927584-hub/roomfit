@@ -26,15 +26,23 @@ function Header() {
                 <Link to="/shop">쇼핑</Link>
               </li>
               <li>
-                <Link to="/recommand">맞춤추천</Link>
+                <Link to="/recommend">맞춤추천</Link>
               </li>
             </ul>
           </nav>
           <div className={styles.userMenu}>
             <ul>
-              <li><Link>로그인</Link></li>
-              <li><Link>회원가입</Link></li>
-              <li><img src={cart} alt="" /></li>
+              <li>
+                <Link to="/login">로그인</Link>
+              </li>
+              <li>
+                <Link to="/register">회원가입</Link>
+              </li>
+              <li>
+                <Link>
+                  <img src={cart} alt="" />
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
