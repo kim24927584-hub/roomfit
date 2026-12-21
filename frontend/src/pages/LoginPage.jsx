@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import styles from "./LoginPage.module.css"
 
 function LoginPage() {
@@ -10,12 +11,13 @@ function LoginPage() {
           <button className='btnPrimarySmall'>로그인</button>
 
           <div className={styles.actions}>
-            <p className={styles.action}>회원가입 · 아이디 찾기 · 비밀번호 재설정</p>
+            <p className={styles.action}>
+              <Link to={"/register"}>회원가입</Link> · 
+              <Link to={"/find-id"}>아이디 찾기</Link> · 
+              <Link to={"/change-pw"}> 비밀번호 재설정</Link>
+            </p>
           </div>
         </div>
-        
-        
-        
     </div>
   )
 }
