@@ -6,6 +6,7 @@ import ChangePwPage from './pages/ChangePwPage'
 import MyPage from './pages/MyPage'
 import Layout from './components/Layout'
 import HomePage from './pages/HomePage/HomePage'
+import MemberEditPage from './pages/MemberEditPage'
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Route path='/find-id' element={<FindIdPage/>}/>
         <Route path='/change-pw' element={<ChangePwPage/>}/>
         <Route path='/mypage' element={<MyPage/>}/>
+        <Route path='/member/edit' element={<MemberEditPage/>}/>
       </Routes>
     </Layout>
   )
