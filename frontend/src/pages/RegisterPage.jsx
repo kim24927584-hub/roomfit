@@ -2,9 +2,9 @@ import styles from './RegisterPage.module.css'
 function RegisterPage() {
   return (
     <div>
-        <h1 className={styles.title}>회원가입</h1>
+        
         <div className={styles.form}>
-
+            <h1 className={styles.title}>회원가입</h1>
             <input type="text" placeholder='아이디'/>
             <input type="password" placeholder='비밀번호'/>
             <input type="password" placeholder='비밀번호 확인'/>
