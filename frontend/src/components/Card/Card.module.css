@@ -1,0 +1,18 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--color-surface);
+  width: 380px;
+  height: 330px;
+  border-radius: var(--border-radius-lg);
+}
+
+.cardTop {
+  flex: 16;
+}
+
+.cardBottom {
+  flex: 9;
+}
