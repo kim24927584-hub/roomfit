@@ -1,0 +1,12 @@
+.topContent{
+    display: flex;
+    
+}
+.topContent img{
+    width: 100px;
+    border-radius: 100%;
+    border: solid 1px var(--color-border)
+}
+.topName{
+    
+}
