@@ -1,37 +1,9 @@
 import styles from "./CardSection.module.css";
 import Card from "./Card";
-import ex01 from "@/assets/ex01.png";
 
-function CardSection() {
-  const cardData = [
-    {
-      id: 1,
-      image: ex01,
-      category: "미니멀",
-      title: "햇살이 머무는 미니멀 거실",
-      author: "서윤",
-      likes: "248",
-    },
-    {
-      id: 2,
-      image: ex01,
-      category: "미니멀",
-      title: "햇살이 머무는 미니멀 거실",
-      author: "서윤",
-      likes: "248",
-    },
-    {
-      id: 3,
-      image: ex01,
-      category: "미니멀",
-      title: "햇살이 머무는 미니멀 거실",
-      author: "서윤",
-      likes: "248",
-    },
-  ];
-
+function CardSection({ cardData, className }) {
   return (
-    <section className={styles.cardSection}>
+    <section className={`${styles.cardSection} ${className || ""}`}>
       {cardData.map((item) => (
         <Card
           key={item.id}

@@ -1,0 +1,20 @@
+.listTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.listInfo ul {
+  display: flex;
+  gap: var(--spacing-8);
+}
+
+.cardGrid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.cardGrid > * {
+  width: 380px;
+  flex: 0 0 380px;
+}

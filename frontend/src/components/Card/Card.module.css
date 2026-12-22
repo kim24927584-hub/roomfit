@@ -41,4 +41,5 @@
 
 .authorLikes button {
   background: none;
+  color: var(--color-text-secondary);
 }

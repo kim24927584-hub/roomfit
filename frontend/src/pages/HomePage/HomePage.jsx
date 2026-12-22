@@ -2,7 +2,35 @@ import { Link } from "react-router-dom";
 import styles from "./HomePage.module.css";
 import CardSection from "@/components/Card/CardSection";
 import livingroom from "@/assets/livingroom.png";
-import SubTitle from "@/components/Heading/Heading";
+import Heading from "@/components/Heading/Heading";
+import ex01 from "@/assets/ex01.png";
+
+const homeCard = [
+  {
+    id: 1,
+    image: ex01,
+    category: "미니멀",
+    title: "햇살이 머무는 미니멀 거실",
+    author: "서윤",
+    likes: 248,
+  },
+  {
+    id: 2,
+    image: ex01,
+    category: "미니멀",
+    title: "햇살이 머무는 미니멀 거실",
+    author: "서윤",
+    likes: 248,
+  },
+  {
+    id: 3,
+    image: ex01,
+    category: "미니멀",
+    title: "햇살이 머무는 미니멀 거실",
+    author: "서윤",
+    likes: 248,
+  },
+];
 
 function HomePage() {
   return (
@@ -15,8 +43,12 @@ function HomePage() {
             <br />
             어울리는 특별한 감각
           </h2>
-          <span className={styles.description}>일상에 취향을 더하는 인테리어 라이프스타일</span>
-          <Link to="interior" className={`btnPrimary ${styles.around}`}>인테리어 둘러보기 {">"}</Link>
+          <span className={styles.description}>
+            일상에 취향을 더하는 인테리어 라이프스타일
+          </span>
+          <Link to="interior" className={`btnPrimary ${styles.around}`}>
+            인테리어 둘러보기 {">"}
+          </Link>
         </div>
         <div className={styles.heroBanner}>
           <img src={livingroom} alt="" />
@@ -24,22 +56,25 @@ function HomePage() {
       </div>
       <section className={styles.s1}>
         <div className={styles.titleGroup}>
-          <SubTitle engTitle={"THE ROOM EDIT"} subTitle={"인기 인테리어"}/>
+          <Heading engTitle={"THE ROOM EDIT"} subTitle={"인기 인테리어"} />
           <Link to="/interior" className={styles.viewAll}>
             전체보기 {">"}
           </Link>
         </div>
-        <CardSection />
+        <CardSection cardData={homeCard} className={styles.cardFlex}/>
       </section>
 
       <section className={styles.s2}>
         <div className={styles.titleGroup}>
-          <SubTitle engTitle={"FRESH SPACES"} subTitle={"최신 인테리어 게시글"}/>
+          <Heading
+            engTitle={"FRESH SPACES"}
+            subTitle={"최신 인테리어 게시글"}
+          />
           <Link to="/interior" className={styles.viewAll}>
             전체보기 {">"}
           </Link>
         </div>
-        <CardSection />
+        <CardSection cardData={homeCard} className={styles.cardFlex}/>
       </section>
     </div>
   );
