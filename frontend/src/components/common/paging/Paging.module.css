@@ -1,0 +1,16 @@
+/* 페이징 ------------------------------*/
+.paging{
+  display: flex;
+  gap: var(--spacing-4);
+  margin: 0 auto;
+  justify-content: center;
+}
+.paging span{
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius-xs);
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  font-weight: bold;
+  font-size: var(--font-size-12);
+  
+}
