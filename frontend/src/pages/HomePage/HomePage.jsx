@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import styles from "./HomePage.module.css";
 import CardSection from "@/components/Card/CardSection";
 import livingroom from "@/assets/livingroom.png";
-import SubTitle from "@/components/SubTitle/SubTitle";
+import SubTitle from "@/components/Heading/Heading";
 
 function HomePage() {
   return (

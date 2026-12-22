@@ -1,12 +1,13 @@
-import styles from "./SubTitle.module.css";
+import styles from "./Heading.module.css";
 
-function SubTitle({engTitle, subTitle}) {
+function Heading({engTitle, subTitle, description}) {
   return (
     <div className={styles.titleInner}>
                 <span className={styles.engTitle}>{engTitle}</span>
                 <h2>{subTitle}</h2>
+                {description && <span>{description}</span>}
               </div>
   )
 }
 
-export default SubTitle
+export default Heading
