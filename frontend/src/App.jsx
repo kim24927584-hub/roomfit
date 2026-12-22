@@ -8,6 +8,7 @@ import Layout from './components/Layout'
 import HomePage from './pages/HomePage/HomePage'
 import MemberEditPage from './pages/MemberEditPage'
 import ProfilePage from './pages/ProfilePage'
+import InteriorWritePage from './pages/InteriorWritePage'
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <Route path='/mypage' element={<MyPage/>}/>
         <Route path='/member/edit' element={<MemberEditPage/>}/>
         <Route path='/profile' element={<ProfilePage/>}/>
+        <Route path='/interior/write' element={<InteriorWritePage/>}/>
       </Routes>
     </Layout>
   )
