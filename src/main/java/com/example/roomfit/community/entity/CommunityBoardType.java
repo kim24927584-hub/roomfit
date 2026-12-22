@@ -1,5 +1,14 @@
 package com.example.roomfit.community.entity;
 
 public enum CommunityBoardType {
-    //수정예정
+    FREE("자유게시판"),
+    QNA("질문게시판"),
+    REVIEW("후기게시판");
+
+    private final String label;
+
+    CommunityBoardType(String label) {
+        this.label = label;
+    }
+
 }
