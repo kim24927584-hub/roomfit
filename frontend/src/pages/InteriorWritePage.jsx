@@ -1,16 +1,16 @@
 
 import styles from "./InteriorWritePage.module.css"
-
+import Heading from "@/components/Heading/Heading"
 function InteriorWritePage() {
   
 
   return (
     <div className={styles.container}>
-
-
-      <p className={styles.enTitle}>ROOM JOURNAL</p>
-      <h1 className={styles.title}>인테리어 글쓰기</h1>
-      <h2 className={styles.subTitle}>공간에 담긴 취향과 이야기를 Roomfit에 공유해 보세요.</h2>
+      <Heading 
+      engTitle={"ROOM JOURNAL"} 
+      subTitle={"인테리어 글쓰기"} 
+      description={"공간에 담긴 취향과 이야기를 Roomfit에 공유해 보세요."}
+      />
       <form action="" className={styles.formBox}>
         <div>
           <label htmlFor="title">
