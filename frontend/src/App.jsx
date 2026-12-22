@@ -9,7 +9,7 @@ import HomePage from './pages/HomePage/HomePage'
 import MemberEditPage from './pages/MemberEditPage'
 import ProfilePage from './pages/ProfilePage'
 import InteriorWritePage from './pages/InteriorWritePage'
-import InteriorListPage from './pages/Interior/InteriorListPage'
+import InteriorListPage from './pages/InteriorListPage/InteriorListPage'
 import CommunityPage from './pages/CommunityPage'
 
 function App() {

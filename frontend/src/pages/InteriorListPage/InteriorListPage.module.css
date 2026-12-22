@@ -2,11 +2,24 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.listInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  margin-bottom: 23px;
 }
 
 .listInfo ul {
   display: flex;
   gap: var(--spacing-8);
+}
+
+.postCount {
+  font-size: var(--font-size-14);
+  color: var(--color-text-secondary);
 }
 
 .cardGrid {
