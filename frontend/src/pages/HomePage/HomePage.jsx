@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import styles from "./HomePage.module.css";
 import CardSection from "@/components/Card/CardSection";
 import livingroom from "@/assets/livingroom.png";
+import SubTitle from "@/components/SubTitle/SubTitle";
 
 function HomePage() {
   return (
@@ -23,10 +24,7 @@ function HomePage() {
       </div>
       <section className={styles.s1}>
         <div className={styles.titleGroup}>
-          <div className={styles.titleInner}>
-            <span className={styles.engTitle}>THE ROOM EDIT</span>
-            <h2>인기 인테리어</h2>
-          </div>
+          <SubTitle engTitle={"THE ROOM EDIT"} subTitle={"인기 인테리어"}/>
           <Link to="/interior" className={styles.viewAll}>
             전체보기 {">"}
           </Link>
@@ -36,10 +34,7 @@ function HomePage() {
 
       <section className={styles.s2}>
         <div className={styles.titleGroup}>
-          <div className={styles.titleInner}>
-            <span className={styles.engTitle}>FRESH SPACES</span>
-            <h2>최신 인테리어 게시글</h2>
-          </div>
+          <SubTitle engTitle={"FRESH SPACES"} subTitle={"최신 인테리어 게시글"}/>
           <Link to="/interior" className={styles.viewAll}>
             전체보기 {">"}
           </Link>
