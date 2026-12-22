@@ -61,7 +61,7 @@ function HomePage() {
             전체보기 {">"}
           </Link>
         </div>
-        <CardSection cardData={homeCard} className={styles.cardFlex}/>
+        <CardSection cardData={homeCard} className={styles.cardFlex} />
       </section>
 
       <section className={styles.s2}>
@@ -74,7 +74,21 @@ function HomePage() {
             전체보기 {">"}
           </Link>
         </div>
-        <CardSection cardData={homeCard} className={styles.cardFlex}/>
+        <CardSection cardData={homeCard} className={styles.cardFlex} />
+      </section>
+      <section className={styles.s3}>
+        <div className={styles.s3Inner}>
+          <Heading
+            engTitle={"MADE FOR YOUR SPACE"}
+            subTitle={"내 취향에 맞는 공간을 찾아보세요"}
+            description={
+              "좋아하는 스타일을 바탕으로 공간과 소품을 추천해 드려요."
+            }
+          />
+          <Link to="/recommend" className="btnPrimary">
+            맞춤 추천 받기 {">"}
+          </Link>
+        </div>
       </section>
     </div>
   );

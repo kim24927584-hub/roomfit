@@ -60,3 +60,15 @@
 .cardFlex {
   display: flex;
 }
+
+.s3 {
+  background: var(--color-secondary);
+  padding: 31px 36px;
+  border-radius: var(--border-radius-base);
+}
+
+.s3Inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
