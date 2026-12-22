@@ -5,7 +5,7 @@ function Heading({engTitle, subTitle, description}) {
     <div className={styles.titleInner}>
                 <span className={styles.engTitle}>{engTitle}</span>
                 <h2>{subTitle}</h2>
-                {description && <span>{description}</span>}
+                {description && <span className={styles.description}>{description}</span>}
               </div>
   )
 }

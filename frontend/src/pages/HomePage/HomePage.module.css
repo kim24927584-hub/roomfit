@@ -56,3 +56,7 @@
 .heroBanner {
   flex-shrink: 0;
 }
+
+.cardFlex {
+  display: flex;
+}

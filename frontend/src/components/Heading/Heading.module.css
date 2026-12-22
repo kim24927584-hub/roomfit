@@ -1,6 +1,7 @@
 .titleInner {
   display: flex;
   flex-direction: column;
+  gap: var(--spacing-4);
 }
 
 .engTitle {
@@ -10,7 +11,12 @@
 }
 
 .titleInner h2 {
-  font-size: var(--font-size-28);
+  font-size: var(--font-size-32);
   font-weight: var(--font-weight-semi-bold);
+}
+
+.description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-14);
   margin-bottom: var(--spacing-24);
 }
