@@ -1,0 +1,16 @@
+.titleInner {
+  display: flex;
+  flex-direction: column;
+}
+
+.engTitle {
+  color: var(--color-primary);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.titleInner h2 {
+  font-size: var(--font-size-28);
+  font-weight: var(--font-weight-semi-bold);
+  margin-bottom: var(--spacing-24);
+}
