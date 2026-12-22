@@ -3,19 +3,30 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import FindIdPage from './pages/FindIdPage'
 import ChangePwPage from './pages/ChangePwPage'
+import MyPage from './pages/MyPage'
+import Layout from './components/Layout'
+import HomePage from './pages/HomePage/HomePage'
+import MemberEditPage from './pages/MemberEditPage'
+import ProfilePage from './pages/ProfilePage'
+import InteriorWritePage from './pages/InteriorWritePage'
+import InteriorListPage from './pages/Interior/InteriorListPage'
 
 function App() {
   return (
-    // 콘텐츠가 중간에 오도록
-    <div className='container'>  
+    <Layout>
       <Routes>
+        <Route path='/' element={<HomePage/>}/>
         <Route path='/login' element={<LoginPage/>}/>
         <Route path='/register' element={<RegisterPage/>}/>
         <Route path='/find-id' element={<FindIdPage/>}/>
         <Route path='/change-pw' element={<ChangePwPage/>}/>
+        <Route path='/mypage' element={<MyPage/>}/>
+        <Route path='/member/edit' element={<MemberEditPage/>}/>
+        <Route path='/profile' element={<ProfilePage/>}/>
+        <Route path='/interior/write' element={<InteriorWritePage/>}/>
+        <Route path='/interior' element={<InteriorListPage/>}/>
       </Routes>
-    </div>
-    
+    </Layout>
   )
 }
 

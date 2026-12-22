@@ -1,7 +1,7 @@
 /* 색, 글자 크기, 간격 변수 (:root { --color-primary: ... }) */
 :root {
   --color-primary: #634e3c;
-  --color-secondary: ##eae2d6;
+  --color-secondary: #eae2d6;
   --color-text-primary: #34332f;
   --color-text-hover: #494843;
   --color-text-secondary: #6f6a61;

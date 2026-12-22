@@ -1,0 +1,44 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--color-surface);
+  width: 380px;
+  height: 330px;
+  border-radius: var(--border-radius-lg);
+}
+
+.cardTop {
+  flex: 16;
+}
+
+.cardBottom {
+  flex: 9;
+  padding: 16px 19px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.category {
+  color: var(--color-primary);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-bold);
+}
+
+.title {
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-bold);
+}
+
+.authorLikes {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-12);
+}
+
+.authorLikes button {
+  background: none;
+}
