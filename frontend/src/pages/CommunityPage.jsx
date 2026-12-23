@@ -1,4 +1,4 @@
-import Paging from "@/components/common/paging/Paging"
+import Paging from "@/components/Paging/Paging"
 import styles from "./CommunityPage.module.css"
 import Heading from "@/components/Heading/Heading"
 function CommunityPage() {
@@ -19,7 +19,7 @@ function CommunityPage() {
       </div>
       
       <div className={styles.listHeader}>
-        <p className={styles.meta}>자유게시판 · 게시글 106개</p>
+        <p className="meta">자유게시판 · 게시글 106개</p>
         <select className={styles.orderOption}>
           <option value="">최신순</option>
           <option value="">조회순</option>

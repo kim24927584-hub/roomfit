@@ -1,4 +1,3 @@
-import React from 'react'
 import styles from "./MemberEditPage.module.css"
 function MemberEditPage() {
   return (
@@ -12,7 +11,7 @@ function MemberEditPage() {
                 <option value="">성별 선택</option>
                 <option value="M" >남</option>
                 <option value="W">여</option>
-            </select>   
+            </select>
             <button className='btnPrimarySmall'>저장</button>
     </div>
   )
