@@ -4,6 +4,7 @@ import Heading from "@/components/Heading/Heading";
 import CardSection from "@/components/Card/CardSection";
 import ex01 from "@/assets/ex01.png";
 import { useState } from "react";
+import Category from "@/components/Category/Category";
 
 const categories = [
   {
@@ -99,22 +100,11 @@ function InteriorListPage() {
         </Link>
       </div>
       <div className={styles.listInfo}>
-        <ul>
-          {categories.map((category) => (
-            <li key={category.id}>
-              <button
-                className={
-                  activeCategory === category.label
-                    ? "btnPrimarySmall"
-                    : "btnSecondary"
-                }
-                onClick={() => setActiveCategory(category.label)}
-              >
-                {category.label}
-              </button>
-            </li>
-          ))}
-        </ul>
+        <Category
+        categories={categories}
+          activeCategory={activeCategory}
+          setActiveCategory={setActiveCategory}
+        />
         <div className={styles.postCount}>게시글 48개</div>
       </div>
       <CardSection cardData={filteredCards} className={styles.cardGrid} />
