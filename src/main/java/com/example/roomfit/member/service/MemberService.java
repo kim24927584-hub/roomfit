@@ -1,6 +1,6 @@
 package com.example.roomfit.member.service;
 
-import com.example.roomfit.auth.dto.MemberRegisterDto;
+import com.example.roomfit.member.dto.MemberRegisterDto;
 import com.example.roomfit.global.exception.BusinessException;
 import com.example.roomfit.global.exception.ResourceNotFoundException;
 import com.example.roomfit.member.entity.Gender;
