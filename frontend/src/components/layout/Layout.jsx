@@ -1,5 +1,5 @@
-import Footer from "./layout/Footer/Footer";
-import Header from "./layout/Header/Header";
+import Footer from "./Footer/Footer";
+import Header from "./Header/Header";
 
 function Layout({ children }) {
   return (
