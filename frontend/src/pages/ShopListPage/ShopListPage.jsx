@@ -2,8 +2,8 @@ import Heading from "@/components/Heading/Heading";
 import styles from "./ShopListPage.module.css";
 import Category from "@/components/Category/Category";
 import { useState } from "react";
-import CardSection from "@/components/Card/InteriorCard/CardSection";
 import item from "@/assets/vase.png";
+import ProductCardSection from "@/components/Card/ProductCard/ProductCardSection";
 
 const categories = [
   {
@@ -32,15 +32,90 @@ const shopCard = [
   {
     id: 1,
     image: item,
-    category: "미니멀",
-    title: "오브 세라믹 화병",
+    category: "오브제",
+    name: "오브 세라믹 화병",
     price: 38000,
-    rationg: 4.9,
+    rating: 4.9,
+  },
+  {
+    id: 2,
+    image: item,
+    category: "조명",
+    name: "모노 테이블 램프",
+    price: 59000,
+    rating: 4.8,
+  },
+  {
+    id: 3,
+    image: item,
+    category: "패브릭",
+    name: "네이처 린넨 쿠션",
+    price: 29000,
+    rating: 4.7,
+  },
+  {
+    id: 4,
+    image: item,
+    category: "테이블웨어",
+    name: "윌넛 오벌 트레이",
+    price: 32000,
+    rating: 4.9,
+  },
+  {
+    id: 5,
+    image: item,
+    category: "패브릭",
+    name: "세이지 니트 블랭킷",
+    price: 45000,
+    rating: 4.8,
+  },
+  {
+    id: 6,
+    image: item,
+    category: "테이블웨어",
+    name: "포그 스톤웨어 볼",
+    price: 24000,
+    rating: 4.7,
+  },
+  {
+    id: 7,
+    image: item,
+    category: "오브제",
+    name: "오크 프레임 아트",
+    price: 36000,
+    rating: 4.8,
+  },
+  {
+    id: 8,
+    image: item,
+    category: "조명",
+    name: "엠버 글라스 캔들",
+    price: 26000,
+    rating: 4.9,
   },
 ];
 
 function ShopListPage() {
   const [activeCategory, setActiveCategory] = useState("전체");
+  const [sortCondition, setSortCondition] = useState("recommendation");
+
+  const filteredCards = shopCard.filter(
+    (card) => activeCategory === "전체" || card.category === activeCategory,
+  );
+
+  const sortedByCards = [...filteredCards].sort((a, b) => {
+    if (sortCondition === "recommendation") {
+      return b.rating - a.rating;
+    }
+
+    if (sortCondition === "high-price") {
+      return b.price - a.price;
+    }
+
+    if (sortCondition === "low-price") {
+      return a.price - b.price;
+    }
+  });
   return (
     <section>
       <Heading
@@ -56,13 +131,18 @@ function ShopListPage() {
         />
         <div className={styles.shopFilter}>
           <span>상품</span>
-          <select className={styles.itemFilter}>
+          <select
+            value={sortCondition}
+            onChange={(e) => setSortCondition(e.target.value)}
+            className={styles.itemFilter}
+          >
             <option value="recommendation">추천순</option>
             <option value="high-price">가격 높은 순</option>
             <option value="low-price">가격 낮은 순</option>
           </select>
         </div>
       </div>
+      <ProductCardSection cardData={sortedByCards} />
     </section>
   );
 }
