@@ -1,17 +1,19 @@
 import { Route, Routes } from 'react-router-dom'
-import LoginPage from './pages/LoginPage'
-import RegisterPage from './pages/RegisterPage'
-import FindIdPage from './pages/FindIdPage'
-import ChangePwPage from './pages/ChangePwPage'
-import MyPage from './pages/MyPage'
+import LoginPage from './pages/LoginPage/LoginPage'
+import RegisterPage from './pages/RegisterPage/RegisterPage'
+import FindIdPage from './pages/FindIdPage/FindIdPage'
+import ChangePwPage from './pages/ChangePwPage/ChangePwPage'
+import MyPage from './pages/MyPage/MyPage'
 import Layout from './components/Layout'
 import HomePage from './pages/HomePage/HomePage'
-import MemberEditPage from './pages/MemberEditPage'
-import ProfilePage from './pages/ProfilePage'
-import InteriorWritePage from './pages/InteriorWritePage'
+import MemberEditPage from './pages/MemberEditPage/MemberEditPage'
+import ProfilePage from './pages/ProfilePage/ProfilePage'
+import InteriorWritePage from './pages/InteriorWritePage/InteriorWritePage'
 import InteriorListPage from './pages/InteriorListPage/InteriorListPage'
 import CommunityPage from './pages/CommunityPage'
 import ShopListPage from './pages/ShopListPage/ShopListPage'
+import CommunityPage from './pages/CommunityPage/CommunityPage'
+import CommunityDetailPage from './pages/CommunityDetailPage/CommunityDetailPage'
 
 function App() {
   return (
@@ -29,6 +31,7 @@ function App() {
         <Route path='/interior' element={<InteriorListPage/>}/>
         <Route path='/community' element={<CommunityPage/>}/>
         <Route path='/shop' element={<ShopListPage/>}/>
+        <Route path='/community/detail' element={<CommunityDetailPage/>}/>
       </Routes>
     </Layout>
   )
