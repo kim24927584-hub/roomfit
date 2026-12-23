@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import styles from "./InteriorListPage.module.css";
 import Heading from "@/components/Heading/Heading";
-import CardSection from "@/components/Card/CardSection";
+import CardSection from "@/components/Card/InteriorCard/CardSection";
 import ex01 from "@/assets/ex01.png";
 import { useState } from "react";
 import Category from "@/components/Category/Category";
