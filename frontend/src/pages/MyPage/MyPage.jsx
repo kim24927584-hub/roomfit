@@ -1,5 +1,5 @@
 import styles from "./MyPage.module.css"
-import profileImg from "../assets/프로필.jpg"
+import profileImg from "@/assets/프로필.jpg"
 function MyPage() {
   return (
     <div className={styles.container}>
