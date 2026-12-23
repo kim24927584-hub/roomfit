@@ -11,6 +11,7 @@ import ProfilePage from './pages/ProfilePage'
 import InteriorWritePage from './pages/InteriorWritePage'
 import InteriorListPage from './pages/InteriorListPage/InteriorListPage'
 import CommunityPage from './pages/CommunityPage'
+import ShopListPage from './pages/ShopListPage/ShopListPage'
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
         <Route path='/interior/write' element={<InteriorWritePage/>}/>
         <Route path='/interior' element={<InteriorListPage/>}/>
         <Route path='/community' element={<CommunityPage/>}/>
+        <Route path='/shop' element={<ShopListPage/>}/>
       </Routes>
     </Layout>
   )
