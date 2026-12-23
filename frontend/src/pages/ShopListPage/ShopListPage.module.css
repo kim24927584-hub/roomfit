@@ -48,3 +48,8 @@ option::checkmark {
   border-radius: var(--border-radius-xs);
   font-size: var(--font-size-14);
 }
+
+.cardLayout {
+  display: grid;
+  grid-template-columns: repeat(4, 290px);
+}
