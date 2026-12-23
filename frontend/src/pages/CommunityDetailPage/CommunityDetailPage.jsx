@@ -1,5 +1,4 @@
 import styles from "./CommunityDetailPage.module.css"
-import profileImg from "../assets/프로필.jpg"
 import Heading from "@/components/Heading/Heading";
 
 function CommunityDetailPage() {
