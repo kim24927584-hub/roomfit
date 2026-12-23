@@ -49,11 +49,6 @@ public class MemberService {
         memberRepository.save(member);
     }
 
-    public Member findByLoginId(String loginId) {
-        return memberRepository.findByLoginId(loginId)
-                .orElseThrow(() -> new ResourceNotFoundException("회원을 찾을 수 없습니다."));
-    }
-
     public Member findById(Long id) {
         return memberRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("회원을 찾을 수 없습니다."));
