@@ -1,7 +1,20 @@
 import Paging from "@/components/Paging/Paging"
 import styles from "./CommunityPage.module.css"
 import Heading from "@/components/Heading/Heading"
+import { useNavigate } from "react-router-dom"
+
+const posts = [
+  { id: 1, isNotice: true, title: "Roomfit 커뮤니티 이용 안내", author: "Roomfit", views: 1842 },
+  { id: 2, isNotice: true, title: "Roomfit 커뮤니티 이용 안내", author: "Roomfit", views: 1842 },
+  { id: 3, number: 1, title: "안녕하세요", author: "아무개", views: 3 },
+  { id: 4, number: 2, title: "반갑습니다.", author: "김영철", views: 5 },
+  { id: 5, number: 3, title: "반갑습니다.", author: "김영철", views: 5 },
+  { id: 6, number: 4, title: "반갑습니다.", author: "김영철", views: 5 },
+  { id: 7, number: 5, title: "반갑습니다.", author: "김영철", views: 5 },
+];
+
 function CommunityPage() {
+  const navigation = useNavigate();
   return (
     <div className={styles.container}>
       <Heading
@@ -15,7 +28,7 @@ function CommunityPage() {
           <button className="btnSecondary">질문게시판</button>
           <button className="btnSecondary">후기게시판</button>
         </div>
-        <button className={`btnPrimary ${styles.writeBtn}`}>+ 글쓰기</button>
+        <button onClick={()=>navigation("/community/write")} className={`btnPrimary ${styles.writeBtn}`}>+ 글쓰기</button>
       </div>
       
       <div className={styles.listHeader}>
@@ -36,46 +49,14 @@ function CommunityPage() {
             </tr>
           </thead>
           <tbody>
-            <tr  className={styles.announce}>
-              <td>공지</td>
-              <td>Roomfit 커뮤니티 이용 안내</td>
-              <td>Roomfit</td>
-              <td>1,842</td>
-            </tr>
-            <tr  className={styles.announce}>
-              <td>공지</td>
-              <td>Roomfit 커뮤니티 이용 안내</td>
-              <td>Roomfit</td>
-              <td>1,842</td>
-            </tr>
-            <tr>
-              <td>1</td>
-              <td>안녕하세요</td>
-              <td>아무개</td>
-              <td>3</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>반갑습니다.</td>
-              <td>김영철</td>
-              <td>5</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>반갑습니다.</td>
-              <td>김영철</td>
-              <td>5</td>
-            </tr><tr>
-              <td>2</td>
-              <td>반갑습니다.</td>
-              <td>김영철</td>
-              <td>5</td>
-            </tr><tr>
-              <td>2</td>
-              <td>반갑습니다.</td>
-              <td>김영철</td>
-              <td>5</td>
-            </tr>
+            {posts.map((post) => (
+              <tr key={post.id} className={post.isNotice ? styles.announce : undefined}>
+                <td>{post.isNotice ? "공지" : post.number}</td>
+                <td onClick={()=>navigation("/community/detail")} className={styles.postTitle}>{post.title}</td>
+                <td>{post.author}</td>
+                <td>{post.views.toLocaleString()}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

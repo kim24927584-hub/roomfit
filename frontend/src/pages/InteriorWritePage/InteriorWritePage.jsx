@@ -1,8 +1,9 @@
 
+import { useNavigate } from "react-router-dom"
 import styles from "./InteriorWritePage.module.css"
 import Heading from "@/components/Heading/Heading"
 function InteriorWritePage() {
-  
+  const navigation = useNavigate();
 
   return (
     <div className={styles.container}>
@@ -39,7 +40,7 @@ function InteriorWritePage() {
           <input type="file" id="file" />
         </div>
         <div className={styles.actionBox}>
-          <button className="btnPrimary">취소</button>
+          <button type="button" className="btnPrimary" onClick={()=>navigation("/interior")}>취소</button>
           <button className="btnPrimary">게시글 등록</button>
         </div>
       </form>
