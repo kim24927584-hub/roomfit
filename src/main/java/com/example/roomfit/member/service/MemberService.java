@@ -1,6 +1,6 @@
 package com.example.roomfit.member.service;
 
-import com.example.roomfit.auth.dto.MemberRegisterDto;
+import com.example.roomfit.member.dto.MemberRegisterDto;
 import com.example.roomfit.global.exception.BusinessException;
 import com.example.roomfit.global.exception.ResourceNotFoundException;
 import com.example.roomfit.member.entity.Gender;
@@ -47,11 +47,6 @@ public class MemberService {
                 .status(MemberStatus.ACTIVE)
                 .build();
         memberRepository.save(member);
-    }
-
-    public Member findByLoginId(String loginId) {
-        return memberRepository.findByLoginId(loginId)
-                .orElseThrow(() -> new ResourceNotFoundException("회원을 찾을 수 없습니다."));
     }
 
     public Member findById(Long id) {

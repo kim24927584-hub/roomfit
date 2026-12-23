@@ -1,4 +1,4 @@
-package com.example.roomfit.auth.dto;
+package com.example.roomfit.member.dto;
 
 import com.example.roomfit.member.entity.Gender;
 import io.swagger.v3.oas.annotations.media.Schema;

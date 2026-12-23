@@ -54,3 +54,7 @@
   background-color: var(--color-bg);
 }
 
+.postTitle{
+  cursor: pointer;
+}
+
