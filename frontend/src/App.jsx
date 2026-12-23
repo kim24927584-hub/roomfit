@@ -10,6 +10,8 @@ import MemberEditPage from './pages/MemberEditPage/MemberEditPage'
 import ProfilePage from './pages/ProfilePage/ProfilePage'
 import InteriorWritePage from './pages/InteriorWritePage/InteriorWritePage'
 import InteriorListPage from './pages/InteriorListPage/InteriorListPage'
+import CommunityPage from './pages/CommunityPage'
+import ShopListPage from './pages/ShopListPage/ShopListPage'
 import CommunityPage from './pages/CommunityPage/CommunityPage'
 import CommunityDetailPage from './pages/CommunityDetailPage/CommunityDetailPage'
 
@@ -28,6 +30,7 @@ function App() {
         <Route path='/interior/write' element={<InteriorWritePage/>}/>
         <Route path='/interior' element={<InteriorListPage/>}/>
         <Route path='/community' element={<CommunityPage/>}/>
+        <Route path='/shop' element={<ShopListPage/>}/>
         <Route path='/community/detail' element={<CommunityDetailPage/>}/>
       </Routes>
     </Layout>
