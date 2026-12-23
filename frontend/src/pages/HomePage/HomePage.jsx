@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import styles from "./HomePage.module.css";
-import CardSection from "@/components/Card/CardSection";
+import CardSection from "@/components/Card/InteriorCard/CardSection";
 import livingroom from "@/assets/livingroom.png";
 import Heading from "@/components/Heading/Heading";
 import ex01 from "@/assets/ex01.png";
