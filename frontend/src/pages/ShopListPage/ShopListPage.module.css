@@ -1,0 +1,50 @@
+.shopList {
+  margin-top: 21px;
+}
+
+.shopFilter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+  margin-bottom: 21px;
+}
+
+.shopFilter span {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-16);
+}
+
+.itemFilter {
+  border: none;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-16);
+  padding: 8px 8px;
+}
+
+/* 브라우저 기본 스타일 제거 */
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
+/* 펼쳐지는 드롭다운 컨테이너 배경 지우기 */
+::picker(select) {
+  background: transparent;
+  border: none;
+}
+
+/* 선택된 옵션 옆의 기본 체크 표시 제거 */
+option::checkmark {
+  display: none;
+}
+
+.itemFilter option {
+  color: var(--color-text-primary);
+  padding: 4px 8px;
+  border-radius: var(--border-radius-xs);
+  font-size: var(--font-size-14);
+}
