@@ -14,6 +14,7 @@ import CommunityPage from './pages/CommunityPage'
 import ShopListPage from './pages/ShopListPage/ShopListPage'
 import CommunityPage from './pages/CommunityPage/CommunityPage'
 import CommunityDetailPage from './pages/CommunityDetailPage/CommunityDetailPage'
+import CommunityWritePage from './pages/CommunityWritePage/CommunityWritePage'
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
         <Route path='/community' element={<CommunityPage/>}/>
         <Route path='/shop' element={<ShopListPage/>}/>
         <Route path='/community/detail' element={<CommunityDetailPage/>}/>
+        <Route path='/community/write' element={<CommunityWritePage/>}/>
       </Routes>
     </Layout>
   )
