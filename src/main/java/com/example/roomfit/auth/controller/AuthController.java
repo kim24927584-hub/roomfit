@@ -1,7 +1,7 @@
 package com.example.roomfit.auth.controller;
 
 import com.example.roomfit.auth.dto.FindIdRequest;
-import com.example.roomfit.auth.dto.MemberRegisterDto;
+import com.example.roomfit.member.dto.MemberRegisterDto;
 import com.example.roomfit.auth.dto.ResetRequest;
 import com.example.roomfit.global.config.SecurityConfig;
 import com.example.roomfit.member.entity.Member;
@@ -56,7 +56,7 @@ public class AuthController {
         return Map.of("loginId", loginId);
     }
 
-    @Operation(summary = "비밀번호 재설정 (개발용)")
+    @Operation(summary = "비밀번호 재설정")
     @PostMapping("/find-pw")
     public Map<String, String> findPw(@Valid @RequestBody ResetRequest body) {
         memberService.resetPassword(body.loginId(), body.email(), body.newPassword());
