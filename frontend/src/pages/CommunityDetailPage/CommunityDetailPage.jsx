@@ -9,8 +9,8 @@ function CommunityDetailPage() {
   return (
     <div className={styles.container}>
       <Heading
-        engTitle={"ROOM TOUR / MINIMAL"}
-        subTitle={"이사 가는 방, 어떻게 꾸미면 좋을까요?"}
+        engTitle={"COMMUNITY"}
+        subTitle={"새롭게 꾸며봤는데 평가좀여"}
       />
       <span className="meta" >서윤 · 2026.12.12 · 조회 1,241</span>
       {/* 본문 내용----- */}
