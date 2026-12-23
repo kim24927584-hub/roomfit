@@ -18,10 +18,7 @@
   justify-content: space-between;
   align-items: center;
 }
-.meta{
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-14);
-}
+
 .orderOption{
   padding: 3px;
   border: none;
