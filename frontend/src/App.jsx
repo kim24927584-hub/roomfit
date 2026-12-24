@@ -10,7 +10,7 @@ import MemberEditPage from './pages/MemberEditPage/MemberEditPage'
 import ProfilePage from './pages/ProfilePage/ProfilePage'
 import InteriorWritePage from './pages/InteriorWritePage/InteriorWritePage'
 import InteriorListPage from './pages/InteriorListPage/InteriorListPage'
-// import ShopListPage from './pages/ShopListPage/ShopListPage'
+import ShopListPage from './pages/ShopListPage/ShopListPage'
 import CommunityPage from './pages/CommunityPage/CommunityPage'
 import CommunityDetailPage from './pages/CommunityDetailPage/CommunityDetailPage'
 import CommunityWritePage from './pages/CommunityWritePage/CommunityWritePage'
@@ -33,7 +33,7 @@ function App() {
         <Route path='/interior/write' element={<InteriorWritePage/>}/>
         <Route path='/interior/detail' element={<InteriorDetailPage/>}/>
         <Route path='/community' element={<CommunityPage/>}/>
-        {/* <Route path='/shop' element={<ShopListPage/>}/> */}
+        <Route path='/shop' element={<ShopListPage/>}/>
         <Route path='/community/detail' element={<CommunityDetailPage/>}/>
         <Route path='/community/write' element={<CommunityWritePage/>}/>
         <Route path='/recommend' element={<RecommendPage/>}/>
