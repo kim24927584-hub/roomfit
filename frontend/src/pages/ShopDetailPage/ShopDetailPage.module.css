@@ -1,0 +1,82 @@
+.s1 {
+  display: flex;
+  margin-top: 65px;
+}
+
+.mainImg {
+  width: 610px;
+  height: 515px;
+  border-radius: var(--border-radius-base);
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-right: var(--spacing-40);
+}
+
+.mainImg img {
+  width: 100%;
+  height: 100%;
+  object-position: center;
+  object-fit: cover;
+}
+
+.proInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  padding-top: var(--spacing-20);
+  font-weight: var(--font-weight-medium);
+}
+
+.rating {
+  color: var(--color-primary);
+  font-size: var(--font-size-16);
+}
+
+.price {
+  font-size: var(--font-size-26);
+  font-weight: var(--font-weight-bold);
+}
+
+.description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.8;
+}
+
+.infowrapper {
+  background: var(--color-secondary);
+  border-radius: var(--border-radius-sm);
+  padding: 10px 0;
+}
+
+.infoContent {
+  width: 100%;
+}
+
+.infoContent tr td {
+  padding: 3px 17px;
+  font-size: var(--font-size-14);
+  color: var(--color-primary);
+}
+
+.infoContent tr td:nth-child(1) {
+  font-weight: var(--font-weight-bold);
+}
+
+.infoContent tr td:nth-child(2) {
+  text-align: right;
+}
+
+.btnArea {
+  display: flex;
+  font-size: var(--font-size-14);
+}
+
+.addToCartBtn {
+  flex: 1;
+}
+
+.buyNowBtn {
+  flex: 1;
+}
