@@ -15,8 +15,9 @@ public class ProfileFormDto {
 	@Digits(integer = 3, fraction = 1)
 	private BigDecimal roomSize;
 
+	// 인테리어 예산 (원 단위)
 	@NotNull
-	@PositiveOrZero(message = "예산은 0원 이상이어야 합니다.")
+	@Min(value = 10000, message = "예산은 최소 1만원 이상이어야 합니다.")
 	private Integer budget;
 
 	@NotNull
