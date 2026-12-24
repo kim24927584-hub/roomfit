@@ -24,7 +24,7 @@ public class MemberRegisterDto {
     private String password;
 
     @NotBlank
-    @Schema(description = "회원 로그인 비밀번호 확인",example = "Example123!")
+    @Schema(description = "회원 로그인 비밀번호 확인",example = "password123!")
     private String passwordConfirm;
 
     @NotBlank
