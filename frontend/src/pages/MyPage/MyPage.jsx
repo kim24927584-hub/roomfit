@@ -1,6 +1,74 @@
+import { useAuth } from "@/auth";
 import styles from "./MyPage.module.css"
 import profileImg from "@/assets/프로필.jpg"
+import { Navigate, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { useEditorState } from "@tiptap/react";
 function MyPage() {
+  const {user, refresh} = useAuth();
+  
+  // 유저, 취향 정보
+  const [nickname, setNickname] = useState("");
+  const [phone, setPhone] = useState("");
+  const [gender, setGender] = useState("");
+  const [roomSize, setRoomSize] = useState("");
+  const [preferredStyle, setPreferredStyle] = useState("");
+  const [hasFurniture, setHasFurniture] = useState("");
+  const [budget, setBudget] = useState("");
+  const [lifestyle, setLifestyle] = useState("");
+
+  const [message, setMessage] = useState("");
+
+  const initProfile = async () => {
+    try{
+      const res = await axios.get("/api/member/profile");
+      const result = res.data;
+      if(result){
+      setRoomSize(result.roomSize);
+      setPreferredStyle(result.preferredStyle);
+      setHasFurniture(result.hasFurniture);
+      setBudget(result.budget);
+      setLifestyle(result.lifestyle);
+      }
+    } catch (error){
+      console.log(error);
+    }
+  }
+  const initUser = () => {
+    if (user){
+      setNickname(user.nickname)
+      setPhone(user.phone)
+      setGender(user.gender)
+    }
+    
+  }
+  const editUser = async () => {
+    try{
+      const res = await axios.post("/api/member/edit", {
+        nickname, phone, gender
+      })
+      alert(res.data.message);
+      refresh();
+
+    }catch (error){
+      console.log(error)
+    }
+  }
+  useEffect( () => {
+    initProfile();
+  }, [])
+  useEffect( () => {
+    initUser();
+    
+  }, [user])
+
+  if (user === undefined){
+    return (<>불러오는중...</>)
+  } else if(user === null){
+    return <Navigate to="/login"/>
+  }
+
   return (
     <div className={styles.container}>
       <div className={styles.topBorderBox}>
@@ -8,7 +76,9 @@ function MyPage() {
           <div className={styles.bgBox}>
             <div className={styles.topContent}>
               <img src={profileImg} alt="" />
-              <span className={styles.topName}>김민성 99</span>
+              <span className={styles.topName}>
+                {user && user.name}
+              </span>
               <button className={`btnSecondary ${styles.withDrawalBtn} ` }>탈퇴</button>
             </div>
           </div>
@@ -21,20 +91,35 @@ function MyPage() {
           <div className={styles.userInfoBox}>
             <div className={styles.header}>
               <h1 className={styles.infoTitle}>회원정보</h1>
-              <button className={`btnSecondary ${styles.infoEditBtn}`}>정보수정</button>
+              <button 
+              className={`btnSecondary ${styles.infoEditBtn}`}
+              onClick={() => editUser()}
+              >수정</button>
             </div>
             <div className={styles.infoBody}>
               <div className={styles.nickName}>
                 <label htmlFor="nickname">닉네임</label>
-                <input type="text" id="nickname"/>
+                <input 
+                type="text" 
+                id="nickname" 
+                value={nickname} 
+                onChange={(e)=>setNickname(e.target.value)}/>
               </div>
               <div className={styles.phone}>
                 <label htmlFor="phone">전화번호</label>
-                <input type="text" id="phone" />
+                <input 
+                type="text" 
+                id="phone" 
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}/>
               </div>
               <div className={styles.gender}>
                 <label htmlFor="gender">성별</label>
-                <select name="gender" defaultValue={""} id="gender">
+                <select 
+                name="gender" 
+                value={gender} 
+                id="gender"
+                onChange={(e) => setGender(e.target.value)}>
                     <option value="">성별 선택</option>
                     <option value="M" >남</option>
                     <option value="W">여</option>
@@ -46,28 +131,53 @@ function MyPage() {
           <div className="tasteBox">
             <div className={styles.header}>
               <h1 className={styles.infoTitle}>취향정보</h1>
-              <button className="tasteEditBtn"></button>
+              <button className={`btnSecondary ${styles.infoEditBtn}`}>수정</button>
             </div>
             <div className={styles.infoBody}>
               <div className="space">
                 <label htmlFor="space">평수<span className={styles.smallText}>m<sup>2</sup></span></label>
-                <input type="text" id="space" />
+                <input 
+                type="text" 
+                id="space" 
+                value={roomSize}
+                onChange={(e) => {setRoomSize(e.target.value)}}
+                />
               </div>
               <div className="style">
                 <label htmlFor="style">스타일</label>
-                <input type="text" id="style" />
+                <input 
+                type="text" 
+                id="style" 
+                value={preferredStyle}
+                onChange={(e) => {setPreferredStyle(e.target.value)}}
+                />
               </div>
               <div className="furniture">
                 <label htmlFor="furniture">가구</label>
-                <input type="text" id="furniture" />
+                <input 
+                type="text" 
+                id="furniture" 
+                value={hasFurniture}
+                onChange={(e) => {setHasFurniture(e.target.value)}}
+                />
               </div>
               <div className="budget">
                 <label htmlFor="budget">예산<span className={styles.smallText}>만원</span></label>
-                <input type="text" id="budget" />
+                <input 
+                type="text"
+                id="budget" 
+                value={budget}
+                onChange={(e) => {setBudget(e.target.value)}}
+                />
               </div>
               <div className="life">
                 <label htmlFor="life">생활</label>
-                <input type="text" id="life" />
+                <input 
+                type="text" 
+                id="life" 
+                value={lifestyle }
+                onChange={(e) => {setLifestyle(e.target.value)}}
+                />
               </div>
             </div>
           </div>
