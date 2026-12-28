@@ -9,6 +9,7 @@ function LoginPage() {
 
   const [id, setId] = useState("");
   const [password, setPassword] = useState("");
+  const [errorMsg, setErrorMsg] = useState();
   
   const loginProcess = async () => {
     try{
@@ -17,7 +18,7 @@ function LoginPage() {
       navigate("/")
       
     }catch (error) {
-      console.log(error.response.data.message);
+      setErrorMsg(error.response.data.message);
     }
     
   }
@@ -25,7 +26,7 @@ function LoginPage() {
     <div className={styles.form}>
         <h1 className={styles.title}>로그인</h1>
         <div className={styles.input_box}>
-          
+          {errorMsg && <div className={styles.danger}>{errorMsg}</div>}
           <input type="text" placeholder='아이디' value={id} onChange={(e) => setId(e.target.value)}/>
           <input type="password" placeholder='비밀번호' value={password} onChange={(e) => setPassword(e.target.value)}/>
           <button className='btnPrimarySmall' onClick={() => loginProcess()} type="button">로그인</button>
