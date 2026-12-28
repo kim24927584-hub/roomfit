@@ -2,8 +2,11 @@ import { Link } from "react-router-dom";
 import styles from "./Header.module.css";
 import homeLogo from "@/assets/home.svg";
 import cart from "@/assets/cart.svg";
+import { useAuth } from "@/auth";
 
 function Header() {
+  const {user, logout} = useAuth();
+  
   return (
     <header className={styles.header}>
       <div className="container">
@@ -33,7 +36,9 @@ function Header() {
           <div className={styles.userMenu}>
             <ul>
               <li>
-                <Link to="/login">로그인</Link>
+              {user === undefined && <span>불러오는중</span>}
+              {user === null && <Link to="/login">로그인</Link>}
+              {user && <span onClick={() => logout()}>로그아웃</span>}
               </li>
               <li>
                 <Link to="/register">회원가입</Link>
