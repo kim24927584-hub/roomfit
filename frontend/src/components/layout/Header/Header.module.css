@@ -38,11 +38,12 @@
   gap: var(--spacing-32);
 }
 
-.gnb ul li a {
+.gnb ul li a{
   color: var(--color-text-primary);
   font-size: var(--font-size-14);
-  white-space: nowrap;
+  white-space: nowrap;  
 }
+
 
 .userMenu ul {
   display: flex;
@@ -55,3 +56,9 @@
   font-size: var(--font-size-14);
   white-space: nowrap;
 }
+.userMenu ul li span{
+  color: var(--color-text-primary);
+  font-size: var(--font-size-14);
+  white-space: nowrap;
+  cursor: pointer;
+} 
