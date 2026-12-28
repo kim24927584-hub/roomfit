@@ -26,19 +26,19 @@
 }
 
 /* 브라우저 기본 스타일 제거 */
-select,
-::picker(select) {
+.shopFilter select,
+.shopFilter ::picker(select) {
   appearance: base-select;
 }
 
 /* 펼쳐지는 드롭다운 컨테이너 배경 지우기 */
-::picker(select) {
+.shopFilter ::picker(select) {
   background: transparent;
   border: none;
 }
 
 /* 선택된 옵션 옆의 기본 체크 표시 제거 */
-option::checkmark {
+.shopFilter option::checkmark {
   display: none;
 }
 
