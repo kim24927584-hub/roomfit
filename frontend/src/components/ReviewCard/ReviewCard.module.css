@@ -1,0 +1,33 @@
+.reviewCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  width: 593px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  padding: 16px 20px;
+  font-size: var(--font-size-14);
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+}
+
+.size12 {
+  font-size: var(--font-size-12);
+}
+
+.date {
+  font-size: var(--font-size-12);
+  color: var(--color-text-secondary);
+}
+
+.nickName {
+  font-weight: var(--font-weight-medium);
+}
+
+.content {
+  color: var(--color-text-secondary);
+}
