@@ -6,7 +6,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 function MyPage() {
   const {user, refresh} = useAuth();
-  
+  const navigate = useNavigate();
   // 유저, 취향 정보
   const [nickname, setNickname] = useState("");
   const [phone, setPhone] = useState("");
@@ -73,6 +73,20 @@ function MyPage() {
       alert(error.response.data.message);
     }
   }
+  const reqWithDrawal = async () => {
+    if(!user){
+      return;
+    }
+    try{
+      if(!confirm("정말 탈퇴하시겠습니까?")) return;
+      await axios.post("/api/member/withdraw");
+      refresh();
+      navigate("/")
+    } catch (error) {
+      console.dir(error)
+    }
+    
+  }
   useEffect( () => {
     initProfile();
   }, [])
@@ -97,7 +111,10 @@ function MyPage() {
               <span className={styles.topName}>
                 {user && user.nickname}
               </span>
-              <button className={`btnSecondary ${styles.withDrawalBtn} ` }>탈퇴</button>
+              <button 
+              className={`btnSecondary ${styles.withDrawalBtn} ` }
+              onClick={() => reqWithDrawal()}
+              >탈퇴</button>
             </div>
           </div>
         </div>
