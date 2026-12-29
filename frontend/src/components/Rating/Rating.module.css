@@ -1,0 +1,16 @@
+.rating {
+  display: flex;
+  font-size: var(--font-size-16);
+}
+
+.stars {
+  position: relative;
+  color: var(--color-primary);
+}
+
+.filled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}

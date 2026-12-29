@@ -1,6 +1,17 @@
 .s1 {
   display: flex;
   margin-top: 65px;
+  position: relative;
+  padding-bottom: 45px;
+}
+
+.s1::after {
+  content: "";
+  position:absolute;
+  width: 100%;
+  height: 1px;
+  background: var(--color-border);
+  bottom: 0;
 }
 
 .mainImg {
@@ -19,6 +30,26 @@
   object-fit: cover;
 }
 
+.thumbnailList {
+  display: flex;
+  gap: var(--spacing-12);
+  margin-top: var(--spacing-12);
+}
+
+.thumbnailImg {
+  width: 77px;
+  height: 77px;
+  overflow: hidden;
+  border-radius: var(--border-radius-xs);
+}
+
+.thumbnailImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .proInfo {
   display: flex;
   flex-direction: column;
@@ -28,6 +59,8 @@
 }
 
 .rating {
+  display: flex;
+  gap: var(--spacing-8);
   color: var(--color-primary);
   font-size: var(--font-size-16);
 }
@@ -49,11 +82,11 @@
 .description::after {
   content: "";
   display: block;
-  position:absolute;
+  position: absolute;
   width: 100%;
   height: 1px;
   bottom: 4px;
-  border: 1px solid var( --color-border);
+  background: var(--color-border);
 }
 
 .infowrapper {
@@ -80,15 +113,75 @@
   text-align: right;
 }
 
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+}
+
+.quantityBtn {
+  background: var(--color-surface);
+  border-radius: var(--border-radius-xs);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-left: var(--spacing-12);
+  border: 1px solid var(--color-border);
+}
+
+.quantityBtn button {
+  background: inherit;
+  font-size: var(--font-size-12);
+  color: var(--color-text-secondary);
+  padding: 12px 7px;
+}
+
+.totalPrice {
+  font-size: var(--font-size-22);
+  font-weight: var(--font-weight-bold);
+}
+
 .btnArea {
   display: flex;
   font-size: var(--font-size-14);
+  gap: var(--spacing-8);
 }
 
 .addToCartBtn {
   flex: 1;
+  height: 43px;
 }
 
 .buyNowBtn {
   flex: 1;
+  height: 43px;
+}
+
+/* 리뷰 */
+.s2 {
+  margin-top: 25px;
+}
+
+.reviewHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-20);
+}
+
+.viewAll {
+  font-size: var(--font-size-12);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.s2Inner {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-16);
 }
