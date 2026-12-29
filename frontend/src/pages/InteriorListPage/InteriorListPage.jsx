@@ -3,8 +3,9 @@ import styles from "./InteriorListPage.module.css";
 import Heading from "@/components/Heading/Heading";
 import CardSection from "@/components/Card/InteriorCard/CardSection";
 import ex01 from "@/assets/ex01.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Category from "@/components/Category/Category";
+import axios from "axios";
 
 const categories = [
   {
@@ -82,11 +83,25 @@ const interiorCard = [
 
 function InteriorListPage() {
   const [activeCategory, setActiveCategory] = useState("전체");
-
+  const [interiorPosts, setInteriorPosts] = useState([]);
+  const getInteriorList = async () => {
+    
+    try{
+      const res = await axios.get("/api/interior");
+      console.dir(res.data.content);
+      setInteriorPosts( res.data.content);
+    } catch (error ){
+      console.dir(error);
+    }
+  }
+  
   const filteredCards = interiorCard.filter(
     (card) => activeCategory === "전체" || card.category === activeCategory,
   );
 
+  useEffect(() => {
+    getInteriorList();
+  },[])
   return (
     <section className={styles.interiorList}>
       <div className={styles.listTop}>
@@ -107,7 +122,7 @@ function InteriorListPage() {
         />
         <div className={styles.postCount}>게시글 48개</div>
       </div>
-      <CardSection cardData={filteredCards} className={styles.cardGrid} />
+      <CardSection cardData={interiorPosts} className={styles.cardGrid} />
     </section>
   );
 }
