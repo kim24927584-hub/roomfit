@@ -37,7 +37,7 @@ function MyPage() {
     if (user){
       setNickname(user.nickname)
       setPhone(user.phone)
-      setGender(user.gender)
+      setGender(user.gender || "O")
     }
     
   }
