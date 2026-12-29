@@ -61,7 +61,7 @@ public class MemberService {
 
     @Transactional
     public void resetPassword(String loginId, String email, String newPassword){
-        if (!environment.matchesProfiles("dev")) {
+        if (!environment.matchesProfiles("dev", "mysql")) {
             throw new BusinessException("비밀번호 재설정 오류입니다.");
         }
         Member member = memberRepository.findByLoginId(loginId)
