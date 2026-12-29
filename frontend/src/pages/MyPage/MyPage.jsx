@@ -6,7 +6,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 function MyPage() {
   const {user, refresh} = useAuth();
-  
+  const navigate = useNavigate();
   // 유저, 취향 정보
   const [nickname, setNickname] = useState("");
   const [phone, setPhone] = useState("");
@@ -17,7 +17,7 @@ function MyPage() {
   const [budget, setBudget] = useState("");
   const [lifestyle, setLifestyle] = useState("");
 
-
+  const [errorMessage, setErrorMessage] = useState("");
   const initProfile = async () => {
     try{
       const res = await axios.get("/api/member/profile");
@@ -41,7 +41,8 @@ function MyPage() {
     }
     
   }
-  const editUser = async () => {
+  const editUser = async (e) => {
+    e.preventDefault();
     try{
       const res = await axios.post("/api/member/edit", {
         nickname, phone, gender
@@ -53,7 +54,8 @@ function MyPage() {
       console.log(error)
     }
   }
-  const editStyle = async () => {
+  const editStyle = async (e) => {
+    e.preventDefault();
     try{
       const res = await axios.post("/api/member/profile",{
         roomSize,budget, preferredStyle, lifestyle, hasFurniture
@@ -68,8 +70,22 @@ function MyPage() {
       setLifestyle(newStyle.lifestyle);
       setHasFurniture(newStyle.hasFurniture);
     }catch (error) {
-      alert(error);
+      alert(error.response.data.message);
     }
+  }
+  const reqWithDrawal = async () => {
+    if(!user){
+      return;
+    }
+    try{
+      if(!confirm("정말 탈퇴하시겠습니까?")) return;
+      await axios.post("/api/member/withdraw");
+      refresh();
+      navigate("/")
+    } catch (error) {
+      console.dir(error)
+    }
+    
   }
   useEffect( () => {
     initProfile();
@@ -95,7 +111,10 @@ function MyPage() {
               <span className={styles.topName}>
                 {user && user.nickname}
               </span>
-              <button className={`btnSecondary ${styles.withDrawalBtn} ` }>탈퇴</button>
+              <button 
+              className={`btnSecondary ${styles.withDrawalBtn} ` }
+              onClick={() => reqWithDrawal()}
+              >탈퇴</button>
             </div>
           </div>
         </div>
@@ -104,12 +123,14 @@ function MyPage() {
       {/* 하단 시작 */}
       <div className={styles.bottomBorderBox}>
         {/* 회원정보 */}
-          <div className={styles.userInfoBox}>
+          <form 
+          className={styles.userInfoBox}
+          onSubmit={(e) => editUser(e)}
+          >
             <div className={styles.header}>
               <h1 className={styles.infoTitle}>회원정보</h1>
               <button 
               className={`btnSecondary ${styles.infoEditBtn}`}
-              onClick={() => editUser()}
               >수정</button>
             </div>
             <div className={styles.infoBody}>
@@ -119,7 +140,9 @@ function MyPage() {
                 type="text" 
                 id="nickname" 
                 value={nickname} 
-                onChange={(e)=>setNickname(e.target.value)}/>
+                onChange={(e)=>setNickname(e.target.value)}
+                required
+                />
               </div>
               <div className={styles.phone}>
                 <label htmlFor="phone">전화번호</label>
@@ -127,7 +150,8 @@ function MyPage() {
                 type="text" 
                 id="phone" 
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}/>
+                onChange={(e) => setPhone(e.target.value)}
+                />
               </div>
               <div className={styles.gender}>
                 <label htmlFor="gender">성별</label>
@@ -136,20 +160,19 @@ function MyPage() {
                 value={gender} 
                 id="gender"
                 onChange={(e) => setGender(e.target.value)}>
-                    <option value="">성별 선택</option>
+                    <option value="O">성별 선택</option>
                     <option value="M" >남</option>
-                    <option value="W">여</option>
+                    <option value="F">여</option>
                 </select>
               </div>
             </div>
-          </div>
+          </form>
           {/* 취향 정보 */}
-          <div className="tasteBox">
+          <form className="tasteBox" onSubmit={(e) => editStyle(e)}>
             <div className={styles.header}>
               <h1 className={styles.infoTitle}>취향정보</h1>
               <button 
               className={`btnSecondary ${styles.infoEditBtn}`}
-              onClick={() => editStyle()}
               >수정</button>
             </div>
             <div className={styles.infoBody}>
@@ -160,6 +183,7 @@ function MyPage() {
                 id="space" 
                 value={roomSize}
                 onChange={(e) => {setRoomSize(e.target.value)}}
+                required
                 />
               </div>
               <div className="style">
@@ -169,16 +193,18 @@ function MyPage() {
                 id="style" 
                 value={preferredStyle}
                 onChange={(e) => {setPreferredStyle(e.target.value)}}
+                required
                 />
               </div>
               <div className="furniture">
                 <label htmlFor="furniture">가구</label>
-                <input 
-                type="text" 
-                id="furniture" 
-                value={hasFurniture}
+                <select 
+                value={hasFurniture} 
                 onChange={(e) => {setHasFurniture(e.target.value)}}
-                />
+                >
+                  <option value="false">없음</option>
+                  <option value="true">있음</option>
+                </select>
               </div>
               <div className="budget">
                 <label htmlFor="budget">예산<span className={styles.smallText}>만원</span></label>
@@ -187,6 +213,7 @@ function MyPage() {
                 id="budget" 
                 value={budget}
                 onChange={(e) => {setBudget(e.target.value)}}
+                required
                 />
               </div>
               <div className="life">
@@ -199,7 +226,7 @@ function MyPage() {
                 />
               </div>
             </div>
-          </div>
+          </form>
       </div>
     </div>
   )
