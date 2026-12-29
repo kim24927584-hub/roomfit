@@ -5,10 +5,10 @@ import vase2 from "@/assets/vase2.png";
 import vase3 from "@/assets/vase3.png";
 import vase4 from "@/assets/vase4.png";
 import { useState } from "react";
-import { LuMinus, LuPlus } from "react-icons/lu";
 import { Link } from "react-router-dom";
 import Rating from "@/components/Rating/Rating";
 import ReviewCard from "@/components/ReviewCard/ReviewCard";
+import QuantitySelector from "@/components/QuantitySelector/QuantitySelector";
 
 const product = {
   id: 1,
@@ -56,15 +56,6 @@ function ShopDetailPage() {
   const [quantity, setQuantity] = useState(1);
   const [activeImg, setActiveImg] = useState(thumbnail[0]);
 
-  const decreaseQuantity = () => {
-    if (quantity > 1) {
-      setQuantity(quantity - 1);
-    }
-  };
-
-  const increseQuantity = () => {
-    setQuantity(quantity + 1);
-  };
   return (
     <>
       <section className={styles.s1}>
@@ -116,15 +107,7 @@ function ShopDetailPage() {
           <div className={styles.total}>
             <div className={styles.quantity}>
               <span>수량</span>
-              <div className={styles.quantityBtn}>
-                <button onClick={decreaseQuantity}>
-                  <LuMinus />
-                </button>
-                <span>{quantity}</span>
-                <button onClick={increseQuantity}>
-                  <LuPlus />
-                </button>
-              </div>
+              <QuantitySelector quantity={quantity} setQuantity={setQuantity} />
             </div>
             <div className={styles.totalPrice}>
               {(quantity * product.price).toLocaleString()}원
