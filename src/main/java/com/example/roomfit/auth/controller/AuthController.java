@@ -38,7 +38,11 @@ public class AuthController {
         if (member == null) {
             return null;
         }
-        return SecurityConfig.memberBody(member);
+        // 로그인한 회원의 PK를 이용하여 DB에서 최신 회원 정보 조회
+        Member latestMember = memberService.findById(member.getId());
+
+        // 최신 회원 정보를 응답 데이터로 변환하여 반환
+        return SecurityConfig.memberBody(latestMember);
     }
 
     @Operation(summary = "회원가입")
