@@ -1,6 +1,7 @@
 import Heading from "@/components/Heading/Heading";
 import styles from "./ShopDetailPage.module.css";
 import vase1 from "@/assets/vase1.png";
+import { useState } from "react";
 
 const product = {
   id: 1,
@@ -15,6 +16,17 @@ const product = {
 };
 
 function ShopDetailPage() {
+  const [quantity, setQuantity] = useState(1);
+
+  const decreaseQuantity = () => {
+    if (quantity > 1) {
+      setQuantity(quantity - 1);
+    }
+  };
+
+  const increseQuantity = () => {
+    setQuantity(quantity + 1);
+  };
   return (
     <>
       <section className={styles.s1}>
@@ -49,9 +61,9 @@ function ShopDetailPage() {
           </div>
           <div className={styles.quantity}>
             수량
-            <button>-</button>
-            <span>1</span>
-            <button>+</button>
+            <button onClick={decreaseQuantity}>-</button>
+            <span>{quantity}</span>
+            <button onClick={increseQuantity}>+</button>
           </div>
           <div className={styles.btnArea}>
             <button className={`${styles.addToCartBtn} btnSecondary`}>
