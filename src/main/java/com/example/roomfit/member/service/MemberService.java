@@ -73,10 +73,17 @@ public class MemberService {
 
     @Transactional
     public void updateMember(Long memberId, String nickname, String phone, Gender gender) {
+        // DB에서 기존 회원 정보 조회
         Member member = findById(memberId);
-        member.setNickname(nickname);
-        member.setPhone(phone != null ? phone : "");
-        member.setGender(gender);
+        if (nickname != null && !nickname.isBlank()) {
+            member.setNickname(nickname);
+        }
+        if (phone != null && !phone.isBlank()) {
+            member.setPhone(phone);
+        }
+        if (gender != null) {
+            member.setGender(gender);
+        }
         member.setUpdatedAt(LocalDateTime.now());
     }
     @Transactional
