@@ -45,7 +45,7 @@ function Header() {
                 )}
               {user && (
                 <>
-                <li><span onClick={() => {navigate("/mypage")}}>{user.name} 님</span></li> 
+                <li><span onClick={() => {navigate("/mypage")}}>{user.nickname} 님</span></li> 
                 <li><span onClick={() => {logout()}}>로그아웃</span></li>
                 </>
                 )}
