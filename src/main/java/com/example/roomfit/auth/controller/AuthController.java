@@ -66,4 +66,5 @@ public class AuthController {
         memberService.resetPassword(body.loginId(), body.email(), body.newPassword());
         return Map.of("message", "비밀번호가 변경되었습니다.");
     }
+
 }
