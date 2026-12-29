@@ -4,7 +4,6 @@ import profileImg from "@/assets/프로필.jpg"
 import { Navigate, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { useEditorState } from "@tiptap/react";
 function MyPage() {
   const {user, refresh} = useAuth();
   
@@ -18,7 +17,6 @@ function MyPage() {
   const [budget, setBudget] = useState("");
   const [lifestyle, setLifestyle] = useState("");
 
-  const [message, setMessage] = useState("");
 
   const initProfile = async () => {
     try{
@@ -55,6 +53,24 @@ function MyPage() {
       console.log(error)
     }
   }
+  const editStyle = async () => {
+    try{
+      const res = await axios.post("/api/member/profile",{
+        roomSize,budget, preferredStyle, lifestyle, hasFurniture
+      })
+      console.log(res);
+      alert("취향 정보가 성공적으로 수정되었습니다.");
+
+      const newStyle = res.data;
+      setBudget(newStyle.budget);
+      setRoomSize(newStyle.roomSize);
+      setPreferredStyle(newStyle.preferredStyle);
+      setLifestyle(newStyle.lifestyle);
+      setHasFurniture(newStyle.hasFurniture);
+    }catch (error) {
+      alert(error);
+    }
+  }
   useEffect( () => {
     initProfile();
   }, [])
@@ -77,7 +93,7 @@ function MyPage() {
             <div className={styles.topContent}>
               <img src={profileImg} alt="" />
               <span className={styles.topName}>
-                {user && user.name}
+                {user && user.nickname}
               </span>
               <button className={`btnSecondary ${styles.withDrawalBtn} ` }>탈퇴</button>
             </div>
@@ -131,7 +147,10 @@ function MyPage() {
           <div className="tasteBox">
             <div className={styles.header}>
               <h1 className={styles.infoTitle}>취향정보</h1>
-              <button className={`btnSecondary ${styles.infoEditBtn}`}>수정</button>
+              <button 
+              className={`btnSecondary ${styles.infoEditBtn}`}
+              onClick={() => editStyle()}
+              >수정</button>
             </div>
             <div className={styles.infoBody}>
               <div className="space">
