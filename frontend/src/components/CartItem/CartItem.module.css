@@ -1,0 +1,24 @@
+.item {
+  display: flex;
+  gap: var(--spacing-20);
+  padding: 20px 0;
+}
+
+.itemImg {
+  width: 89px;
+  height: 89px;
+  border-radius: var(--border-radius-xs);
+  overflow: hidden;
+}
+
+.itemImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+}
