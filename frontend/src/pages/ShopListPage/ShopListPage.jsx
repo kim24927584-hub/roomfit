@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import item from "@/assets/vase.png";
 import ProductCardSection from "@/components/Card/ProductCard/ProductCardSection";
 import axios from "axios";
+import Paging from "@/components/Paging/Paging";
 
 const categories = [
   {
@@ -100,10 +101,18 @@ function ShopListPage() {
   const [activeCategory, setActiveCategory] = useState("전체");
   const [sortCondition, setSortCondition] = useState("recommendation");
   const [products, setProducts] = useState([]);
-  const getProduct = async() => {
+  const [totalPages, setTotalPages] = useState();
+  const getProduct = async(page = 0) => { // 페이지 번호 매개변수로 받기
     try {
+      // 현재 페이지 데이터 구하기
       const res = await axios.get("/api/shop");
-      console.dir(res);
+      const productData = res.data;
+      const startIndex = page * 12;
+      const endIndex = startIndex + 12;
+      const nowPageProducts = productData.slice(startIndex, endIndex);
+      setProducts(nowPageProducts);
+      // 전체 페이지수 구하기
+      setTotalPages((productData.length / 12) + 1);
     } catch (error) {
       console.dir(error);
     }
@@ -155,6 +164,7 @@ function ShopListPage() {
         </div>
       </div>
       <ProductCardSection cardData={products} />
+      <Paging totalPages={totalPages} switchPage={getProduct}/>
     </section>
   );
 }
