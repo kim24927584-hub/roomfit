@@ -4,7 +4,7 @@ import styles from "./Card.module.css";
 function Card({ image, category, title, author, likes }) {
   return (
     <div to="/interior/:id" className={styles.card}>
-      <Link className={styles.cardtop}>
+      <Link className={styles.cardTop}>
         <img src={image} alt="" />
       </Link>
       <div className={styles.cardBottom}>

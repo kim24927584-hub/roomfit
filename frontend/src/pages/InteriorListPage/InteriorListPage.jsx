@@ -116,7 +116,7 @@ function InteriorListPage() {
       </div>
       <div className={styles.listInfo}>
         <Category
-        categories={categories}
+          categories={categories}
           activeCategory={activeCategory}
           setActiveCategory={setActiveCategory}
         />
