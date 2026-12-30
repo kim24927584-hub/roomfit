@@ -17,7 +17,6 @@ function InteriorListPage() {
     try{
       const res = await axios.get("/api/meta");
       setInteriorStyles(res.data.styles);
-      console.dir(res.data.styles)
     } catch (error) {
       alert(error)
     }
