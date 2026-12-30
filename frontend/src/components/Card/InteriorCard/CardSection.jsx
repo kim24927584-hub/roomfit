@@ -7,11 +7,11 @@ function CardSection({ cardData, className }) {
       {cardData.map((item) => (
         <Card
           key={item.id}
-          image={item.image}
-          category={item.category}
+          image={item.thumbnailPath}
+          category={item.styleLabel}
           title={item.title}
-          author={item.author}
-          likes={item.likes}
+          author={item.authorNickname}
+          likes={item.likeCount}
         />
       ))}
     </section>

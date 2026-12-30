@@ -4,14 +4,14 @@ function Category({ categories, activeCategory, setActiveCategory }) {
   return (
     <ul>
       {categories.map((category) => (
-        <li key={category.id}>
+        <li key={category.name}>
           <button
             className={
-              activeCategory === category.label
+              activeCategory === category.name
                 ? "btnPrimarySmall"
                 : "btnSecondary"
             }
-            onClick={() => setActiveCategory(category.label)}
+            onClick={() => setActiveCategory(category.name)}
           >
             {category.label}
           </button>
