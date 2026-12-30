@@ -7,11 +7,11 @@ function Category({ categories, activeCategory, setActiveCategory }) {
         <li key={category.name}>
           <button
             className={
-              activeCategory === category.label
+              activeCategory === category.name
                 ? "btnPrimarySmall"
                 : "btnSecondary"
             }
-            onClick={() => setActiveCategory(category.label)}
+            onClick={() => setActiveCategory(category.name)}
           >
             {category.label}
           </button>
