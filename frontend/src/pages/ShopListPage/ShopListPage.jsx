@@ -1,9 +1,10 @@
 import Heading from "@/components/Heading/Heading";
 import styles from "./ShopListPage.module.css";
 import Category from "@/components/Category/Category";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import item from "@/assets/vase.png";
 import ProductCardSection from "@/components/Card/ProductCard/ProductCardSection";
+import axios from "axios";
 
 const categories = [
   {
@@ -98,7 +99,15 @@ const shopCard = [
 function ShopListPage() {
   const [activeCategory, setActiveCategory] = useState("전체");
   const [sortCondition, setSortCondition] = useState("recommendation");
-
+  const [products, setProducts] = useState([]);
+  const getProduct = async() => {
+    try {
+      const res = await axios.get("/api/shop");
+      console.dir(res);
+    } catch (error) {
+      console.dir(error);
+    }
+  }
   const filteredCards = shopCard.filter(
     (card) => activeCategory === "전체" || card.category === activeCategory,
   );
@@ -116,6 +125,9 @@ function ShopListPage() {
       return a.price - b.price;
     }
   });
+  useEffect(() => {
+    getProduct();
+  }, [])
   return (
     <section>
       <Heading
@@ -124,11 +136,11 @@ function ShopListPage() {
         description={"공간에 오래 두고 싶은 소품을 골라보세요."}
       />
       <div className={styles.shopList}>
-        <Category
+        {/* <Category
           categories={categories}
           activeCategory={activeCategory}
           setActiveCategory={setActiveCategory}
-        />
+        /> */}
         <div className={styles.shopFilter}>
           <span>상품</span>
           <select
@@ -142,7 +154,7 @@ function ShopListPage() {
           </select>
         </div>
       </div>
-      <ProductCardSection cardData={sortedByCards} />
+      <ProductCardSection cardData={products} />
     </section>
   );
 }
