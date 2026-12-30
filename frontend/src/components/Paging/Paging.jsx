@@ -1,14 +1,14 @@
 import styles from "./Paging.module.css"
 
-function Paging() {
+function Paging({totalPages, switchPage}) {
   return (
     <div>
       <div className={styles.paging}>
-        <span>{"<"}</span>
-        <span>1</span>
-        <span>2</span>
-        <span>3</span>
-        <span>{">"}</span>
+        
+        {Array.from({length: totalPages}, (_, i) => (
+          <span key={i} onClick={() => switchPage(i)}>{i+1}</span>
+        ))}
+        
       </div>
     </div>
   )

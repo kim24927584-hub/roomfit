@@ -2,7 +2,7 @@
 .paging{
   display: flex;
   gap: var(--spacing-4);
-  margin: 0 auto;
+  margin: 30px auto;
   justify-content: center;
 }
 .paging span{
@@ -13,4 +13,7 @@
   font-weight: bold;
   font-size: var(--font-size-12);
   
+}
+.paging span:hover{
+  background-color: var(--color-secondary);
 }
