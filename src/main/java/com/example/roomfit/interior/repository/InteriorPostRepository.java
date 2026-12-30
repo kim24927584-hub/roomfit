@@ -20,19 +20,19 @@ import java.util.Optional;
 // existsById()   존재 여부 확인
 public interface InteriorPostRepository extends JpaRepository<InteriorPost, Long> {
     // @EntityGraph - jpa에서 연관 엔티를 한 번에 조회(fetch join처럼 동작) - 조회할 때 이미지도 같이 가져와라
-    @EntityGraph(attributePaths = "images")
+    @EntityGraph(attributePaths = {"images", "author"})
     Page<InteriorPost> findByStatus(PostStatus status, Pageable pageable); // 상태에 따른 게시글 조회
     //게시글상태 - 노출상태인 글 페이징 목록 - 이미지도 함께 로드 -> getThumbnailpath();
 
-    @EntityGraph(attributePaths = "images")
+    @EntityGraph(attributePaths = {"images", "author"})
     Page<InteriorPost> findByStatusAndStyle(PostStatus status, InteriorStyle style, Pageable pageable);
     //게시글상태 + 인테리어 스타일 조건조회
 
-    @EntityGraph(attributePaths = "images")
+    @EntityGraph(attributePaths = {"images", "author"})
     List<InteriorPost> findTop50ByStatusOrderByCreatedAtDesc(PostStatus status);
     //상태에 맞는 게시글중 최신순(CreatedAtDesc) 상위 50개 가져오기
 
-    @EntityGraph(attributePaths = "images")
+    @EntityGraph(attributePaths = {"images", "author"})
     List<InteriorPost> findTop20ByStatusOrderByLikeCountDescViewCountDescCreatedAtDesc(PostStatus status);
     //정렬 우선 순서
     //좋아요 desc
