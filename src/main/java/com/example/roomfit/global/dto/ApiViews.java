@@ -1,5 +1,7 @@
 package com.example.roomfit.global.dto;
 
+import com.example.roomfit.cart.entity.Cart;
+import com.example.roomfit.cart.entity.CartItem;
 import com.example.roomfit.interior.entity.InteriorPost;
 import com.example.roomfit.product.entity.Product;
 import com.example.roomfit.profile.entity.UserProfile;
@@ -15,7 +17,6 @@ public final class ApiViews {
     private ApiViews() {
     }
 
-    // 상품 정보 -> 프론트엔드 전달
     public record ProductBody(
             Long id,
             String name,
@@ -29,7 +30,12 @@ public final class ApiViews {
             boolean onSale) {
     }
 
-    // 프로필 정보 전달
+    public record CartLine(Long productId, String name, int price, String imagePath, int quantity) {
+    }
+
+    public record CartBody(List<CartLine> items, int totalPrice) {
+    }
+
     public record ProfileBody(
             BigDecimal roomSize,
             Integer budget,
@@ -41,7 +47,6 @@ public final class ApiViews {
     }
 
     public static ProductBody product(Product product) {
-        // 상품 entity에서 필요한 정보 추출
         return new ProductBody(
                 product.getId(),
                 product.getName(),
@@ -54,12 +59,22 @@ public final class ApiViews {
                 product.getReviewCount(),
                 product.isOnSale());
     }
+
+    public static CartBody cart(Cart cart) {
+        List<CartLine> lines = cart.getItems().stream().map(ApiViews::line).toList();
+        int total = lines.stream().mapToInt(line -> line.price() * line.quantity()).sum();
+        return new CartBody(lines, total);
+    }
+
+    private static CartLine line(CartItem item) {
+        Product product = item.getProduct();
+        return new CartLine(product.getId(), product.getName(), product.getPrice(), product.getDisplayImagePath(), item.getQuantity());
+    }
+
     public static ProfileBody profile(UserProfile profile) {
         if (profile == null) {
             return null;
         }
-
-        // 프로필 entity에서 필요한 정보 추출
         return new ProfileBody(
                 profile.getRoomSize(),
                 profile.getBudget(),

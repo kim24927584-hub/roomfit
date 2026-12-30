@@ -4,9 +4,9 @@ import styles from "./ProductCard.module.css";
 function ProductCard({ image, category, name, price, rating }) {
   return (
     <Link to="/ShopDetailPage/:id" className={styles.card}>
-      <Link className={styles.cardtop}>
+      <div className={styles.cardtop}>
         <img src={image} alt="" />
-      </Link>
+      </div>
       <div className={styles.cardBottom}>
         <span className={styles.category}>{category}</span>
         <h3 className={styles.name}>{name}</h3>
