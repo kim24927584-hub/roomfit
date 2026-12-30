@@ -84,8 +84,18 @@ const interiorCard = [
 function InteriorListPage() {
   const [activeCategory, setActiveCategory] = useState("전체");
   const [interiorPosts, setInteriorPosts] = useState([]);
+  const [interiorStyles, setInteriorStyles] = useState([]);
+
+  const getMeta = async () => {
+    try{
+      const res = await axios.get("/api/meta");
+      console.log(res.data.styles);
+      setInteriorStyles(res.data.styles);
+    } catch (error) {
+      console.dir(error)
+    }
+  }
   const getInteriorList = async () => {
-    
     try{
       const res = await axios.get("/api/interior");
       console.dir(res.data.content);
@@ -95,12 +105,13 @@ function InteriorListPage() {
     }
   }
   
-  const filteredCards = interiorCard.filter(
-    (card) => activeCategory === "전체" || card.category === activeCategory,
+  const filteredCards = interiorPosts.filter(
+    (card) => activeCategory === "전체" || card.styleLabel === activeCategory,
   );
 
   useEffect(() => {
     getInteriorList();
+    getMeta();
   },[])
   return (
     <section className={styles.interiorList}>
@@ -116,13 +127,13 @@ function InteriorListPage() {
       </div>
       <div className={styles.listInfo}>
         <Category
-          categories={categories}
+          categories={interiorStyles}
           activeCategory={activeCategory}
           setActiveCategory={setActiveCategory}
         />
         <div className={styles.postCount}>게시글 48개</div>
       </div>
-      <CardSection cardData={interiorPosts} className={styles.cardGrid} />
+      <CardSection cardData={filteredCards} className={styles.cardGrid} />
     </section>
   );
 }

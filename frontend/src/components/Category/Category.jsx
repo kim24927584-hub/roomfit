@@ -4,7 +4,7 @@ function Category({ categories, activeCategory, setActiveCategory }) {
   return (
     <ul>
       {categories.map((category) => (
-        <li key={category.id}>
+        <li key={category.name}>
           <button
             className={
               activeCategory === category.label
