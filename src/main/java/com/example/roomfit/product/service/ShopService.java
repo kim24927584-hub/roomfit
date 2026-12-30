@@ -32,8 +32,7 @@ public class ShopService {
         if (profile == null) {
             return productRepository.findByOnSaleTrueOrderByAvgRatingDesc().stream().limit(8).toList();
         }
-        //분기1 - 프로필 없음
-        //판매중 상품 전체 -> 평점순 -> 상위8개
+        // 프로필 없는 상태라면 판매중 상품 전체 -> 평점순 -> 상위8개
 
         int maxPrice = (int) Math.min(Integer.MAX_VALUE, profile.getBudget() * 10000L);
         return  productRepository.findByOnSaleTrueAndStyleTagAndPriceLessThanEqualOrderByAvgRatingDesc(
@@ -41,9 +40,8 @@ public class ShopService {
                 .stream()
                 .limit(8)
                 .toList();
-        //분기 2 - 프로필있음
-        // preferredStyle -같은 스타일 태그  budget() 예산 이하 (budget* 10000) 정렬 평점 높은 순
-        // ex) budget = 150 (150만원) -> 150만원이하 선호 스타일 상품만 추천
+        // 프로필 있다면 preferredStyle - 같은 스타일 태그  budget() 예산 이하 (budget* 10000) 평점 높은순으로 정렬
+        // 예시) budget = 150 (150만원) -> 150만원이하 선호 스타일 상품만 추천
 
     }
 
