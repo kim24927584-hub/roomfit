@@ -7,11 +7,11 @@ function ProductCardSection({cardData}) {
       {cardData.map((item) => (
         <ProductCard
           key={item.id}
-          image={item.image}
-          category={item.category}
+          image={item.imagePath}
+          category={item.styleLabel}
           name={item.name}
           price={item.price}
-          rating={item.rating}
+          rating={item.avgRating}
         />
       ))}
     </section>
