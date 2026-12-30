@@ -1,15 +1,22 @@
-package com.example.roomfit.interior.Service;
+package com.example.roomfit.interior.service;
 
+import com.example.roomfit.file.service.FileStorageService;
 import com.example.roomfit.global.enums.PostStatus;
+import com.example.roomfit.interior.dto.InteriorPostFormDto;
 import com.example.roomfit.interior.entity.InteriorPost;
 import com.example.roomfit.interior.entity.InteriorStyle;
+import com.example.roomfit.interior.entity.PostImage;
 import com.example.roomfit.interior.repository.InteriorPostRepository;
+import com.example.roomfit.member.entity.Member;
+import com.example.roomfit.member.service.MemberService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 
@@ -18,6 +25,8 @@ import java.util.List;
 public class InteriorPostService {
 
     private final InteriorPostRepository interiorPostRepository;
+    private final MemberService memberService;
+    private final FileStorageService fileStorageService;
 
 
     public Page<InteriorPost> list(InteriorStyle style, Pageable pageable) {
@@ -53,5 +62,30 @@ public class InteriorPostService {
         posts.forEach(InteriorPost::getThumbnailPath);
         return posts.stream().limit(limit).toList();
     }
+
+    // 인테리어 게시글 작성
+    @Transactional
+    public Long create(Long memberId, InteriorPostFormDto dto, MultipartFile image) throws IOException {
+        Member author = memberService.findById(memberId);
+        InteriorPost post = InteriorPost.builder()
+                .author(author)
+                .style(dto.getStyle())
+                .title(dto.getTitle())
+                .content(dto.getContent())
+                .roomSize(dto.getRoomSize())
+                .budget(dto.getBudget())
+                .hasFurnitureTag(dto.isHasFurnitureTag())
+                .build();
+        String path = fileStorageService.storeInteriorImage(image);
+        if(path != null) {
+            post.addImage(PostImage.builder()
+                    .filePath(path)
+                    .thumbnail(true)
+                    .sortOrder(0)
+                    .build());
+        }
+        return interiorPostRepository.save(post).getId();
+    }
+
 
 }
