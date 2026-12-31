@@ -19,7 +19,7 @@ public class FileStorageService {
     private final Path root;
 
     //application.yml 저장된 경로를 가져와서 문자열로 바꾼뒤 다시 경로로 쓸 수 있게 Path객체로 변환
-    public FileStorageService(@Value("${app.upload-dir") String uploadDir) throws IOException {
+    public FileStorageService(@Value("${app.upload-dir}") String uploadDir) throws IOException {
         this.root = Paths.get(uploadDir);
         // createDirectories-상위폴더까지 생성 resolve-기존경로에 결합 ex) C:/roomfit-uploads/interior, C:/roomfit-uploads/product
         Files.createDirectories(root.resolve("interior")); // 인테리어 이미지 저장폴더 생성
