@@ -1,11 +1,13 @@
 .footer {
   width: 100%;
+  min-width: 1200px;
   background: var(--color-secondary);
   margin-top: 60px;
+  padding: 0 20px;
 }
 
 .footerInner {
-  width: 1200px;
+  width: 100%;
   margin: 0 auto;
   padding: 40px 0 26px 0;
   display: flex;
