@@ -8,10 +8,11 @@ import com.example.roomfit.member.entity.Member;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
+
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
+
 
 import java.util.Map;
 
@@ -36,13 +37,12 @@ public class InteriorApiController {
         );
     }
 
-    @PostMapping
+    @PostMapping(consumes = "multipart/form-data")
     @ResponseStatus(HttpStatus.CREATED)
     public Map<String, Long> create(
             @AuthenticationPrincipal Member member,
-            @Valid @ModelAttribute InteriorPostFormDto form,
-            @RequestParam(name = "image", required = false) MultipartFile image) throws Exception{
-        Long id = interiorPostService.create(member.getId(), form, image);
+            @Valid @ModelAttribute InteriorPostFormDto form) throws Exception{
+        Long id = interiorPostService.create(member.getId(), form, form.getImage());
         return Map.of("id", id);
     }
 
