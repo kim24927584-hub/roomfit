@@ -100,6 +100,12 @@ public class SecurityConfig {
                                 "/api/shop",
                                 "/api/shop/{id:\\d+}"
                         ).permitAll()
+                        // 이미지 경로 요청
+                        // 비로그인 사용자도 가능하도록 수정
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/uploads/**"
+                        ).permitAll()
                         // 관리자 API 접근 권한 설정
                         .requestMatchers("/api/admin/**")
                         .hasRole("ADMIN")
