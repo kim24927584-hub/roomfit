@@ -1,8 +1,9 @@
 .header {
   height: 70px;
   width: 100%;
+  min-width: 1200px;
   background: var(--color-surface);
-  padding: 15px 0;
+  padding: 15px 20px;
   margin-bottom: 40px;
 }
 
@@ -41,7 +42,7 @@
 .gnb ul li a{
   color: var(--color-text-primary);
   font-size: var(--font-size-14);
-  white-space: nowrap;  
+  white-space: nowrap;
 }
 
 
@@ -61,4 +62,4 @@
   font-size: var(--font-size-14);
   white-space: nowrap;
   cursor: pointer;
-} 
+}

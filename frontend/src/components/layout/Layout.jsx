@@ -1,12 +1,13 @@
 import Footer from "./Footer/Footer";
 import Header from "./Header/Header";
+import styles from "./Layout.module.css";
 
 function Layout({ children }) {
   return (
-    <div>
+    <div className={styles.layout}>
       <Header />
-      <main className="container">{children}</main>
-      <Footer/>
+      <main className={`${styles.layoutBox} container`}>{children}</main>
+      <Footer />
     </div>
   );
 }

@@ -1,18 +1,103 @@
 .cart {
   display: flex;
+  gap: var(--spacing-32);
+}
+
+.cartHeading {
+  margin-bottom: var(--spacing-32);
+}
+
+.cartInfo,
+.orderInfo {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-base);
+  flex-shrink: 0;
 }
 
 .cartInfo {
   position: relative;
-  width: 800px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--border-radius-base);
+  width: 820px;
 }
 
 .cartHeader {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+}
+
+.orderInfo {
+  width: 350px;
+  height: 334px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 25px;
+  gap: var(--spacing-16);
+}
+
+.orderInfo caption,
+.infotitle {
+  text-align: start;
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-bold);
+}
+
+.cartAmount {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-14);
+}
+
+.infoTable {
+  vertical-align: middle;
+}
+
+.infoTable tr:nth-child(1) td {
+  padding: 7px 0;
+}
+
+.priceBorder {
   border-bottom: 1px solid var(--color-border);
-  padding: 10px 20px;
+}
+
+.priceBorder td {
+  padding: 7px 0 17px 0;
+}
+
+.priceTag {
+  font-size: var(--font-size-14);
+  color: var(--color-text-secondary);
+}
+
+.priceInfo {
+  text-align: right;
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-bold);
+}
+
+.infoTable .total td{
+  padding: 17px 0;
+}
+
+.totaltag {
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-bold);
+}
+
+.totalPrice {
+  text-align: right;
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-bold);
+}
+
+.orderBtn {
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semi-bold);
+  text-align: center;
+  margin-bottom: 9px;
+}
+
+.deliveryOption {
+  font-size: var(--font-size-12);
+  color: var(--color-text-secondary);
 }

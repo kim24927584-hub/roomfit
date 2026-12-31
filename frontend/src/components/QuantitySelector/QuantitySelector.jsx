@@ -1,19 +1,19 @@
 import { LuMinus, LuPlus } from "react-icons/lu";
 import styles from "./QuantitySelector.module.css";
 
-function QuantitySelector({ quantity, setQuantity }) {
+function QuantitySelector({ quantity, setQuantity, className }) {
   const decreaseQuantity = () => {
     if (quantity > 1) {
-      setQuantity(quantity - 1);
+      setQuantity(-1);
     }
   };
 
   const increseQuantity = () => {
-    setQuantity(quantity + 1);
+    setQuantity(1);
   };
 
   return (
-    <div className={styles.quantityBtn}>
+    <div className={`${styles.quantityBtn} ${className || ""}`}>
       <button onClick={decreaseQuantity}>
         <LuMinus />
       </button>

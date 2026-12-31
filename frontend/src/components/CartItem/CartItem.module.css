@@ -1,7 +1,7 @@
 .item {
   display: flex;
   gap: var(--spacing-20);
-  padding: 20px 0;
+  padding: 20px 20px;
 }
 
 .itemImg {
@@ -21,4 +21,50 @@
 .itemInfo {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  flex:1;
+  gap: var( --spacing-12);
+}
+
+.itemInfoTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.itemInfoTop button{
+  background: inherit;
+  color: var(--color-text-secondary);
+}
+
+.itemInfoTop a {
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-bold);
+}
+
+
+.color,
+.deleteBtn {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-14);
+}
+
+.itemInfoBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.quantitySize button {
+  padding: 8px 5px;
+}
+
+.quantitySize span {
+  font-size: var(--font-size-14);
+}
+
+.item:not(:last-child) {
+  border-bottom: 1px solid var(--color-border);
 }

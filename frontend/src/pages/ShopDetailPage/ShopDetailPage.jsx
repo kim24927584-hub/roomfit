@@ -61,7 +61,7 @@ function ShopDetailPage() {
       <section className={styles.s1}>
         <div className={styles.imgWrapper}>
           <div className={styles.mainImg}>
-            <img src={activeImg} alt="mian-img" />
+            <img src={activeImg} alt="main-img" />
           </div>
           <div className={styles.thumbnailList}>
             {thumbnail.map((img, index) => (
