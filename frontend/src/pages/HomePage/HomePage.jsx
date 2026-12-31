@@ -39,12 +39,9 @@ function HomePage() {
   const [recentlyPosts, setRecentlyPosts] = useState([]);
   const getInteriorPosts = async () => {
     try{
-      const res = await axios.get("/api/interior");
-      const content = res.data.content;
-      // 좋아요순 상위 3개 게시물 구하기
-      setPopularPosts([...content].sort((a, b) => b.likeCount - a.likeCount).slice(0,3))
-      // 최근 3개 게시물 구하기
-      setRecentlyPosts([...content].slice(0, 3));
+      const res = await axios.get("/api/home");
+      setPopularPosts(res.data.latest.slice(0, 3));
+      setRecentlyPosts(res.data.popular.slice(0, 3))
     } catch (error) {
       console.dir(error)
     }
