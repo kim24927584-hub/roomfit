@@ -1,5 +1,8 @@
 package com.example.roomfit.community.entity;
 
+import lombok.Getter;
+
+@Getter
 public enum CommunityBoardType {
     FREE("자유게시판"),
     QNA("질문게시판"),
