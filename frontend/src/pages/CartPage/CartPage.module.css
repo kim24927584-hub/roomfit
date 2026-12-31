@@ -1,10 +1,22 @@
+.cartHeading {
+  margin-bottom: var(--spacing-32);
+  display: flex;
+  flex-direction: column;
+  gap: var( --spacing-8);
+}
+
+.goOnShop {
+  display: flex;
+  gap: var(--spacing-4);
+  color: var(--color-primary);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-bold);
+}
+
 .cart {
   display: flex;
   gap: var(--spacing-32);
-}
-
-.cartHeading {
-  margin-bottom: var(--spacing-32);
+  align-items: flex-start;
 }
 
 .cartInfo,

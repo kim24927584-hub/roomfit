@@ -1,7 +1,7 @@
 .item {
   display: flex;
   gap: var(--spacing-20);
-  padding: 20px 20px;
+  padding: 20px 25px;
 }
 
 .itemImg {
@@ -21,9 +21,9 @@
 .itemInfo {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   align-items: flex-start;
-  flex:1;
-  gap: var( --spacing-12);
+  flex: 1;
 }
 
 .itemInfoTop {
@@ -33,18 +33,17 @@
   width: 100%;
 }
 
-.itemInfoTop button{
+.itemInfoTop button {
   background: inherit;
   color: var(--color-text-secondary);
 }
 
 .itemInfoTop a {
-  font-size: var(--font-size-16);
+  font-size: var(--font-size-18);
   font-weight: var(--font-weight-bold);
 }
 
-
-.color,
+.itemColor,
 .deleteBtn {
   color: var(--color-text-secondary);
   font-size: var(--font-size-14);
@@ -67,4 +66,9 @@
 
 .item:not(:last-child) {
   border-bottom: 1px solid var(--color-border);
+}
+
+.itemPrice {
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-bold);
 }
