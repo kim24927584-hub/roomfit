@@ -6,6 +6,8 @@ import com.example.roomfit.interior.entity.InteriorPost;
 import com.example.roomfit.product.entity.Product;
 import com.example.roomfit.profile.entity.UserProfile;
 import org.springframework.data.domain.Page;
+import com.example.roomfit.review.entity.ProductReview;
+import java.time.LocalDateTime;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -29,11 +31,30 @@ public final class ApiViews {
             int reviewCount,
             boolean onSale) {
     }
+    // 리뷰 작성자의 회원 정보 중 닉네임만 프론트엔드에 전달
+    public record ReviewBody(
+            Long id,
+            String authorNickname,  // 리뷰 작성자
+            int rating,             // 상품 평점
+            String content,         // 리뷰 내용
+            LocalDateTime createdAt // 리뷰 작성 시간
+    ) {
+    }
+    // 상품 정보, 리뷰 목록, 로그인 회원의 찜 여부를 하나로 묶어서 반환
+    public record ShopDetail(
+            ProductBody product,       // 상품 기본 정보
+            List<ReviewBody> reviews,  // 해당 상품의 전체 리뷰 목록
+            boolean wished             // 현재 로그인 회원의 찜 여부
+    ) {
+    }
 
     public record CartLine(Long productId, String name, int price, String imagePath, int quantity) {
     }
 
-    public record CartBody(List<CartLine> items, int totalPrice) {
+    public record CartBody(
+            List<CartLine> items, // 장바구니 상품 목록
+            long totalPrice       // 장바구니 전체 금액
+    ) {
     }
 
     public record ProfileBody(
@@ -59,10 +80,29 @@ public final class ApiViews {
                 product.getReviewCount(),
                 product.isOnSale());
     }
+    public static ReviewBody review(ProductReview review) {
 
+        return new ReviewBody(
+                review.getId(),                       // 리뷰 PK
+                review.getMember().getNickname(),     // 작성자 닉네임
+                review.getRating(),                   // 상품 평점
+                review.getContent(),                  // 리뷰 내용
+                review.getCreatedAt()                 // 리뷰 작성 시간
+        );
+    }
     public static CartBody cart(Cart cart) {
-        List<CartLine> lines = cart.getItems().stream().map(ApiViews::line).toList();
-        int total = lines.stream().mapToInt(line -> line.price() * line.quantity()).sum();
+        // 장바구니 상품 목록
+        List<CartLine> lines = cart.getItems()
+                .stream()
+                .map(ApiViews::line)
+                .toList();
+        // 상품별 가격과 수량을 곱한 후 전체 금액 합산
+        // 곱셈 전에 long으로 변환하여 int 오버플로 방지
+        long total = lines.stream()
+                .mapToLong(line -> (long) line.price() * line.quantity())
+                .sum();
+
+        // 장바구니 상품 목록과 총금액 반환
         return new CartBody(lines, total);
     }
 

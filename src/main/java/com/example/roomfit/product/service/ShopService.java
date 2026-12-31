@@ -39,7 +39,7 @@ public class ShopService {
                         profile.getPreferredStyle(),maxPrice)
                 .stream()
                 .limit(8)
-                .toList();
+                .toList();  
         // 프로필 있다면 preferredStyle - 같은 스타일 태그  budget() 예산 이하 (budget* 10000) 평점 높은순으로 정렬
         // 예시) budget = 150 (150만원) -> 150만원이하 선호 스타일 상품만 추천
 

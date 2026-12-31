@@ -35,6 +35,10 @@ import org.springframework.util.StringUtils;
 
 import tools.jackson.databind.ObjectMapper;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
+
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -44,7 +48,7 @@ public class SecurityConfig {
     SecurityFilterChain filterChain(
             HttpSecurity http,
             ObjectMapper objectMapper
-    ) throws Exception {
+    ){
         http
                 // 2. API 접근 권한 설정
                 .authorizeHttpRequests(auth -> auth
@@ -120,10 +124,14 @@ public class SecurityConfig {
                         // 로그인 성공 시 실행
                         .successHandler(
                                 (request, response, authentication) -> {
-                                    // 인증에 성공한 회원 객체 가져오기
-                                    Member member =
-                                            (Member) authentication
-                                                    .getPrincipal();
+                                    // 인증된 사용자 객체가 Member 타입인지 확인
+                                    // null이거나 Member 타입이 아닌 경우 예외 발생
+                                    if (!(authentication.getPrincipal() instanceof Member member)) {
+                                        throw new IllegalStateException(
+                                                "인증된 회원 정보를 확인할 수 없습니다."
+                                        );
+                                    }
+                                    // 인증된 회원 정보를 JSON 형태로 반환
                                     writeJson(
                                             response,
                                             HttpServletResponse.SC_OK,
