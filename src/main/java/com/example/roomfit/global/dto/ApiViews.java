@@ -144,6 +144,15 @@ public final class ApiViews {
     public record Named(String name, String label) {
     }
 
+    // 인테리어 게시글 상세 조회 응답 DTO
+    public record PostDetail(
+            PostCard post,
+            String content,
+            List<String> images,
+//            List<CommentBody> comments,
+            boolean liked) {
+    }
+
     public record PostCard(
             Long id,
             String title,
