@@ -100,6 +100,10 @@ public final class ApiViews {
         }
     }
 
+    // 공통 선택 항목 응답 DTO
+    public record Named(String name, String label) {
+    }
+
     public record PostCard(
             Long id,
             String title,
