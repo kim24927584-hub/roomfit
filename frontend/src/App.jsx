@@ -33,7 +33,7 @@ function App() {
         <Route path='/profile' element={<ProfilePage/>}/>
         <Route path='/interior' element={<InteriorListPage/>}/>
         <Route path='/interior/write' element={<InteriorWritePage/>}/>
-        <Route path='/interior/detail' element={<InteriorDetailPage/>}/>
+        <Route path='/interior/:id' element={<InteriorDetailPage/>}/>
         <Route path='/community' element={<CommunityPage/>}/>
         <Route path='/shop' element={<ShopListPage/>}/>
         <Route path='/community/detail' element={<CommunityDetailPage/>}/>

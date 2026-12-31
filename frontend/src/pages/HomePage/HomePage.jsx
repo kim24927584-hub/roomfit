@@ -4,6 +4,8 @@ import CardSection from "@/components/Card/InteriorCard/CardSection";
 import livingroom from "@/assets/livingroom.png";
 import Heading from "@/components/Heading/Heading";
 import ex01 from "@/assets/ex01.png";
+import axios from "axios";
+import { useEffect, useState } from "react";
 
 const homeCard = [
   {
@@ -33,6 +35,23 @@ const homeCard = [
 ];
 
 function HomePage() {
+  const [popularPosts, setPopularPosts] = useState([]);
+  const [recentlyPosts, setRecentlyPosts] = useState([]);
+  const getInteriorPosts = async () => {
+    try{
+      const res = await axios.get("/api/interior");
+      const content = res.data.content;
+      // 좋아요순 상위 3개 게시물 구하기
+      setPopularPosts([...content].sort((a, b) => b.likeCount - a.likeCount).slice(0,3))
+      // 최근 3개 게시물 구하기
+      setRecentlyPosts([...content].slice(0, 3));
+    } catch (error) {
+      console.dir(error)
+    }
+  }
+  useEffect(() => {
+    getInteriorPosts();
+  }, [])
   return (
     <div className={styles.homePage}>
       <div className={styles.hero}>
@@ -61,7 +80,7 @@ function HomePage() {
             전체보기 {">"}
           </Link>
         </div>
-        <CardSection cardData={homeCard} className={styles.cardFlex} />
+        <CardSection cardData={popularPosts} className={styles.cardFlex} />
       </section>
 
       <section className={styles.s2}>
@@ -74,7 +93,7 @@ function HomePage() {
             전체보기 {">"}
           </Link>
         </div>
-        <CardSection cardData={homeCard} className={styles.cardFlex} />
+        <CardSection cardData={recentlyPosts} className={styles.cardFlex} />
       </section>
       <section className={styles.s3}>
         <div className={styles.s3Inner}>
