@@ -3,10 +3,10 @@ import styles from "./Card.module.css";
 
 function Card({ image, category, title, author, likes }) {
   return (
-    <div to="/interior/:id" className={styles.card}>
-      <Link className={styles.cardTop}>
+    <Link to="/interior/:id" className={styles.card}>
+      <div className={styles.cardTop}>
         <img src={image} alt="" />
-      </Link>
+      </div>
       <div className={styles.cardBottom}>
         <span className={styles.category}>{category}</span>
         <h3 className={styles.title}>{title}</h3>
@@ -15,7 +15,7 @@ function Card({ image, category, title, author, likes }) {
           <button>♡ {likes}</button>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 
