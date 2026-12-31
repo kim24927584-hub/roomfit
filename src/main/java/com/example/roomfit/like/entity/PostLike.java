@@ -1,4 +1,4 @@
-package com.example.roomfit.community.entity;
+package com.example.roomfit.like.entity;
 
 import com.example.roomfit.interior.entity.InteriorPost;
 import com.example.roomfit.member.entity.Member;
